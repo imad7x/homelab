@@ -43,3 +43,7 @@
 * * * * * /docker/lab-ai/pc/pc tick >/dev/null 2>>/docker/lab-ai/state/pc/tick.err
 */5 * * * * /usr/bin/python3 -I /docker/jellyfin/servarr/books-convert/convert.py >> /docker/jellyfin/logs/books-convert.log 2>&1
 */2 * * * * /usr/bin/python3 -I /docker/jellyfin/servarr/books-finder/finder.py >> /docker/jellyfin/logs/books-finder.log 2>&1
+# Vaultwarden (passwords): nightly local backup to /mnt/disk2/backups/vaultwarden
+50 3 * * * /docker/vaultwarden/backup.sh >> /docker/vaultwarden/backup.log 2>&1
+# Notesnook (notes): nightly local backup to /mnt/disk2/backups/notesnook
+55 3 * * * /docker/notesnook/backup.sh >> /docker/notesnook/backup.log 2>&1

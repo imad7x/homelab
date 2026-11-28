@@ -1,0 +1,55 @@
+# lanproxy: HTTPS for apps that stay on the LAN (Caddy).
+#
+#   serves:   https://<name>.lan.[[private:DOMAIN]] on :443 (LAN + Tailscale only; nothing here goes through the tunnel)
+#   names:    see Caddyfile (vault = Vaultwarden, notes-* = Notesnook)
+#   log:      docker logs lanproxy
+#   reload:   docker exec lanproxy caddy reload --config /etc/caddy/Caddyfile   (after editing Caddyfile)
+#
+# Certificate: one wildcard, *.lan.[[private:DOMAIN]], from Let's Encrypt. The server is not reachable from the
+# internet, so Caddy proves ownership through a DNS record instead (cloudflare.env: CF_API_TOKEN, a
+# Cloudflare token limited to DNS on [[private:DOMAIN]]). Renewal is automatic. Certificates live in ./data.
+# DNS: *.lan.[[private:DOMAIN]] is a public record pointing at 192.168.0.10, a private address.
+#
+# The stock Caddy image has no Cloudflare module: ./build.sh compiles one (capped) into ./build/caddy,
+# and the Dockerfile puts it on the official image. To update Caddy: ./build.sh && docker compose up -d --build
+#
+# Apps join the external docker network `lanproxy` (docker network create lanproxy) and publish no host port.
+
+services:
+  lanproxy:
+    build: .
+    image: lanproxy:latest
+    container_name: lanproxy
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "443:443"
+    env_file:
+      - cloudflare.env
+    environment:
+      - TZ=Asia/Kolkata
+      - XDG_DATA_HOME=/data
+      - XDG_CONFIG_HOME=/config
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data:/data
+      - ./config:/config
+    networks:
+      - lanproxy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1
+    mem_limit: 256m
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+
+networks:
+  lanproxy:
+    external: true

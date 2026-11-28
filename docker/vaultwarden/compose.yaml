@@ -1,0 +1,42 @@
+# Vaultwarden: the password vault (a Bitwarden-compatible server). Use it with the official Bitwarden apps.
+#
+#   address:  https://vault.lan.[[private:DOMAIN]]   (LAN + Tailscale only, through /docker/lanproxy; no tunnel, no public name)
+#   log:      docker logs vaultwarden
+#   backup:   ./backup.sh, nightly from cron -> /mnt/disk2/backups/vaultwarden
+#
+# Data: ./data (db.sqlite3, attachments/, rsa_key.pem). Vault items are encrypted on the device with the
+# master password; the server only ever stores the encrypted copy.
+# No host port: only the lanproxy (Caddy) container reaches it, over the `lanproxy` network.
+# The admin page stays off (no ADMIN_TOKEN). Change settings here, then `docker compose up -d`.
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      - TZ=Asia/Kolkata
+      - DOMAIN=https://vault.lan.[[private:DOMAIN]]
+      - ROCKET_PORT=8080
+      - IP_HEADER=X-Real-IP
+      # New accounts: open only until the owner's account exists, then false.
+      - SIGNUPS_ALLOWED=true
+      - INVITATIONS_ALLOWED=false
+      - SHOW_PASSWORD_HINT=false
+    volumes:
+      - ./data:/data
+    networks:
+      - lanproxy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1
+    mem_limit: 512m
+    pids_limit: 128
+
+networks:
+  lanproxy:
+    external: true
