@@ -11,7 +11,7 @@
 #   backup:  ./backup.sh, nightly from cron -> /mnt/disk2/backups/notesnook
 #
 # Taken from the official file (github.com/streetwriters/notesnook-sync-server, docker-compose.yml) with:
-# no host ports, CPU/memory caps, data in ./state, and without monograph (public note pages), the
+# no host ports, CPU/memory caps, data in ./state; monograph added 2026-11-29; without the
 # extras, the validate step and autoheal (which wanted the docker socket).
 # Settings and secrets: ./.env. No SMTP is set, so the account must use an authenticator app for
 # 2-step sign-in (in the app: Settings > Auth > Change 2FA method) right after it is created.
@@ -194,6 +194,36 @@ services:
       start_period: 60s
     environment:
       <<: *server-discovery
+
+  # Monograph: public web page for a published note. Added 2026-11-29 because the app's server
+  # settings refuse to save unless this address answers. LAN + Tailscale only, like the rest.
+  monograph-server:
+    image: streetwriters/monograph:latest
+    container_name: notesnook-monograph
+    restart: unless-stopped
+    networks:
+      - notesnook
+      - lanproxy
+    env_file:
+      - .env
+    depends_on:
+      notesnook-server:
+        condition: service_healthy
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.5
+    mem_limit: 256m
+    pids_limit: 256
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.status < 500 ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 40s
+      timeout: 30s
+      retries: 3
+      start_period: 60s
+    environment:
+      <<: *server-discovery
+      HOST: 0.0.0.0  # defaults to localhost, which the proxy can't reach
+      API_HOST: http://notesnook-server:5264/
+      PUBLIC_URL: ${MONOGRAPH_PUBLIC_URL}
 
 networks:
   notesnook:
