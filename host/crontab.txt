@@ -7,8 +7,6 @@
 @reboot sleep 50 && /docker/lab-ai/start.sh --boot
 # Lab AI Portal (core7x, /docker/lab-ai/portal): LAN :8093; AI sessions from the phone, plan limits, session cleanup.
 @reboot sleep 55 && /docker/lab-ai/portal/start.sh
-# Finances AI worker (/docker/finance/ai): answers questions for the Finances app (finance-app container, :8085).
-@reboot sleep 70 && /docker/finance/ai/start.sh
 # Pi-hole weekly digest for Grafana (/docker/monitoring/pihole-digest): finalises last week, refreshes this week.
 10 5 * * * /usr/bin/python3 /docker/monitoring/pihole-digest/pihole_digest.py >> $HOME/.local/state/pihole-digest.log 2>&1
 # Gym AI worker (/docker/gym/ai): runs reports and questions for the gym app on the subscription.
@@ -45,5 +43,5 @@
 */2 * * * * /usr/bin/python3 -I /docker/jellyfin/servarr/books-finder/finder.py >> /docker/jellyfin/logs/books-finder.log 2>&1
 # Vaultwarden (passwords): nightly local backup to /mnt/disk2/backups/vaultwarden
 50 3 * * * /docker/vaultwarden/backup.sh >> /docker/vaultwarden/backup.log 2>&1
-# Notesnook (notes): nightly local backup to /mnt/disk2/backups/notesnook
-55 3 * * * /docker/notesnook/backup.sh >> /docker/notesnook/backup.log 2>&1
+# Joplin (notes): nightly local backup to /mnt/disk2/backups/joplin
+55 3 * * * /docker/joplin/backup.sh >> /docker/joplin/backup.log 2>&1

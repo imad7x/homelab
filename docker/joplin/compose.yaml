@@ -1,0 +1,44 @@
+# Joplin Server (notes sync for the official Joplin apps), LAN + Tailscale only via lanproxy:
+# https://joplin.lan.[[private:DOMAIN]] . Data in ./db (Postgres). Backup: backup.sh (cron).
+services:
+  joplin-db:
+    image: postgres:16
+    container_name: joplin-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: joplin
+      POSTGRES_DB: joplin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./db:/var/lib/postgresql/data
+    networks: [internal]
+    cpus: 1
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U joplin -d joplin"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+  joplin-server:
+    image: joplin/server:latest
+    container_name: joplin-server
+    restart: unless-stopped
+    depends_on:
+      joplin-db:
+        condition: service_healthy
+    environment:
+      APP_PORT: 22300
+      APP_BASE_URL: https://joplin.lan.[[private:DOMAIN]]
+      DB_CLIENT: pg
+      POSTGRES_HOST: joplin-db
+      POSTGRES_PORT: 5432
+      POSTGRES_DATABASE: joplin
+      POSTGRES_USER: joplin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    networks: [internal, lanproxy]
+    cpus: 1
+    mem_limit: 768m
+networks:
+  internal:
+  lanproxy:
+    external: true
