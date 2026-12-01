@@ -8,9 +8,14 @@ services:
       ND_SCANSCHEDULE: "15m"
       ND_LOGLEVEL: "info"
       TZ: "Asia/Kolkata"
+      # Transcoding: Symfonium asks for Opus/MP3 per network; these let the web UI edit presets
+      ND_ENABLETRANSCODINGCONFIG: "true"
+      ND_TRANSCODINGCACHESIZE: "1GB"
     volumes:
       - ./navidrome-data:/data
       - /data/music:/music:ro
+    cpus: 2
+    mem_limit: 1g
     restart: unless-stopped
 
   slskd:
@@ -28,5 +33,8 @@ services:
       SLSKD_REMOTE_CONFIGURATION: "true"
     volumes:
       - ./slskd-data:/app
-      - /data/music:/app/downloads
+      # Holding folder (2026-12-02): songgrab tags + files finished songs into /data/music/Artist/Album
+      - /data/slskd/downloads:/app/downloads
+    cpus: 1
+    mem_limit: 1g
     restart: unless-stopped

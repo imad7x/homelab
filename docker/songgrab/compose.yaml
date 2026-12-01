@@ -1,0 +1,31 @@
+# songgrab — "Get song" (songs.lan.[[private:DOMAIN]] via lanproxy). Runs as root on purpose: slskd's finished files are
+# root-owned; songgrab moves them into /data/music and chowns them 1000:1000.
+# Rebuild: docker compose up -d --build   (also refreshes yt-dlp)
+services:
+  songgrab:
+    build: .
+    image: songgrab:latest
+    container_name: songgrab
+    volumes:
+      - ./state:/state
+      - ./.env:/run/songgrab.env:ro
+      - /data/slskd/downloads:/downloads
+      - /data/music:/music
+    environment:
+      TZ: Asia/Kolkata
+      SLSKD_URL: http://slskd:5030
+    networks: [lanproxy, music]
+    cpus: 0.5
+    mem_limit: 256m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"]
+      interval: 60s
+      timeout: 5s
+
+networks:
+  lanproxy:
+    external: true
+  music:
+    external: true
+    name: music_default
