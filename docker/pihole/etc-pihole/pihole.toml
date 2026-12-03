@@ -1,7 +1,7 @@
 # Pi-hole configuration file (v6.8)
 # Encoding: UTF-8
 # This file is managed by pihole-FTL
-# Last updated on 2026-11-14 01:41:47 IST
+# Last updated on 2026-12-03 17:15:27 IST
 
 [dns]
   # Upstream DNS Servers to be used by Pi-hole. If this is not set, Pi-hole will not
@@ -1167,7 +1167,7 @@
     #
     # Allowed values are:
     #     A valid Pi-hole password hash
-    pwhash = "[[secret:PIHOLE_PWHASH]]" ### CHANGED, default = ""
+    pwhash = ""
 
     # Pi-hole 2FA TOTP secret. When set to something different than an empty string, 2FA
     # authentication will be enforced for the API and the web interface. This setting is
@@ -1769,6 +1769,6 @@
   all = false
 
 # Configuration statistics:
-# 167 total entries out of which 146 entries are default
-# --> 21 entries are modified
+# 167 total entries out of which 147 entries are default
+# --> 20 entries are modified
 

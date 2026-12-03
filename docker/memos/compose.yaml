@@ -1,0 +1,19 @@
+# Memos (Keep-style notes server; phone app: Capynib), LAN + Tailscale only via lanproxy:
+# https://memos.lan.[[private:DOMAIN]] . Data in ./data (SQLite). Backup: backup.sh (cron).
+services:
+  memos:
+    image: neosmemo/memos:26.11.3
+    container_name: memos
+    restart: unless-stopped
+    environment:
+      MEMOS_MODE: prod
+      MEMOS_PORT: 5230
+      MEMOS_INSTANCE_URL: https://memos.lan.[[private:DOMAIN]]
+    volumes:
+      - ./data:/var/opt/memos
+    networks: [lanproxy]
+    cpus: 1
+    mem_limit: 384m
+networks:
+  lanproxy:
+    external: true

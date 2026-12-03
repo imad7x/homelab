@@ -3,23 +3,17 @@
 # Catch anything the Sonarr/Radarr import hooks missed (manual copies, failed hooks).
 */30 * * * * /docker/jellyfin/servarr/scripts/jellyfin-prewarm.sh --all >> /docker/jellyfin/logs/prewarm.log 2>&1
 17 4 * * * $HOME/github/homelab/tools/sync.sh >> $HOME/.local/state/homelab-sync.log 2>&1
-# Lab AI gateway (/docker/lab-ai): 127.0.0.1:8092, one ledger and limit-aware routing for every AI call; starts before the workers.
+# Lab AI gateway (/docker/lab-ai): 127.0.0.1:8092, one model per app job + one ledger. It, core7x and the gym/health AI workers are
+# systemd user services (Restart=always, since 2026-12-04); this @reboot line is only a fallback for when lingering is off.
 @reboot sleep 50 && /docker/lab-ai/start.sh --boot
-# Lab AI Portal (core7x, /docker/lab-ai/portal): LAN :8093; AI sessions from the phone, plan limits, session cleanup.
-@reboot sleep 55 && /docker/lab-ai/portal/start.sh
 # Pi-hole weekly digest for Grafana (/docker/monitoring/pihole-digest): finalises last week, refreshes this week.
 10 5 * * * /usr/bin/python3 /docker/monitoring/pihole-digest/pihole_digest.py >> $HOME/.local/state/pihole-digest.log 2>&1
-# Gym AI worker (/docker/gym/ai): runs reports and questions for the gym app on the subscription.
-@reboot sleep 70 && /docker/gym/ai/start.sh
 45 * * * * /docker/jellyfin/servarr/scripts/jellyfin-franchises.sh >> /docker/jellyfin/logs/franchises.log 2>&1
 # core7x portal-down safety net (/docker/ntfy/portal-watch.sh): pushes straight to ntfy once per outage.
 */10 * * * * /docker/ntfy/portal-watch.sh
 */5 * * * * /docker/lab-ai/later --run-due >> /docker/lab-ai/portal/state/later.log 2>&1
-# Family Health AI worker (/docker/health/ai): reads uploaded reports, writes summaries, answers the doctor chat.
-@reboot sleep 85 && /docker/health/ai/start.sh
 # Family Health: nightly local backup of state/ to /mnt/disk2/backups/health
 40 3 * * * /docker/health/backup.sh >> /docker/health/ai/state/backup.log 2>&1
-23 * * * * /docker/lab-ai/drain-deferred >> /docker/lab-ai/state/drain-deferred.log 2>&1
 # landing visitor sky: push new stars to the phone (skyctl, /docker/landing/sky)
 */10 * * * * /usr/bin/python3 /docker/landing/sky/skyctl.py notify >/dev/null 2>&1
 # Weekly public-site review (/docker/landing/tools/site-review.py): security + feature ideas, ntfy summary.
@@ -43,5 +37,5 @@
 */2 * * * * /usr/bin/python3 -I /docker/jellyfin/servarr/books-finder/finder.py >> /docker/jellyfin/logs/books-finder.log 2>&1
 # Vaultwarden (passwords): nightly local backup to /mnt/disk2/backups/vaultwarden
 50 3 * * * /docker/vaultwarden/backup.sh >> /docker/vaultwarden/backup.log 2>&1
-# Joplin (notes): nightly local backup to /mnt/disk2/backups/joplin
-55 3 * * * /docker/joplin/backup.sh >> /docker/joplin/backup.log 2>&1
+# Memos (Keep-style notes): nightly local backup to /mnt/disk2/backups/memos
+57 3 * * * /docker/memos/backup.sh >> /docker/memos/backup.log 2>&1
