@@ -39,3 +39,4 @@
 50 3 * * * /docker/vaultwarden/backup.sh >> /docker/vaultwarden/backup.log 2>&1
 # Memos (Keep-style notes): nightly local backup to /mnt/disk2/backups/memos
 57 3 * * * /docker/memos/backup.sh >> /docker/memos/backup.log 2>&1
+23 2 24 * * /docker/rizq/monthly.sh >> /docker/rizq/logs/monthly.log 2>&1

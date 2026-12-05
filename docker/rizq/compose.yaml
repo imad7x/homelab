@@ -1,0 +1,97 @@
+# Rizq: a self-hosted halal restaurant map for Greater Bengaluru (rizq.[[private:DOMAIN]]), for me and friends.
+#
+# Phase 1: data (importer, runs monthly). Phase 2: the web app `rizq` (always on, :8091).
+#   monthly import:  docker compose run --rm rizq-importer            (OSM + Overture -> state/rizq.db)
+#   rules changed:   docker compose run --rm rizq-importer classify   (re-reads rules.json, no download)
+#   basemap:         docker compose run --rm rizq-importer tiles      (Bengaluru PMTiles from Protomaps)
+#   check:           docker compose run --rm rizq-importer report
+#
+# Code: lib/ (db.py schema, classifier.py rules engine, importer.py, report.py), rules.json = editable rules.
+# Data: state/rizq.db on NVMe; downloads + tiles + fonts/sprites/style on HDD in /data/rizq.
+
+services:
+  # Phase 2 web app: map, place cards, friend reports, admin (LAN :8091; tunnel for rizq.[[private:DOMAIN]] not set up yet).
+  rizq:
+    build: .
+    image: rizq:latest
+    container_name: rizq
+    restart: unless-stopped
+    user: "1000:1000"
+    cpus: 0.5
+    mem_limit: 256m
+    memswap_limit: 256m
+    ports:
+      - "8091:8091"
+    environment:
+      - TZ=Asia/Kolkata
+      - RIZQ_DB=/state/rizq.db
+      - RIZQ_RULES=/rizq/rules.json
+      - RIZQ_DATA=/data
+      - RIZQ_BACKUPS=/backups
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    volumes:
+      - ./lib:/opt/rizq/lib:ro
+      - ./app:/app:ro
+      - ./rules.json:/rizq/rules.json:ro
+      - ./state:/state
+      - /data/rizq/tiles:/data/tiles:ro
+      - /mnt/disk2/backups/rizq/nightly:/backups
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/healthz', timeout=5)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  rizq-importer:
+    build:
+      context: .
+      dockerfile: Dockerfile.importer
+    image: rizq-importer:latest
+    profiles: ["import"]
+    user: "1000:1000"
+    cpus: 1.0
+    mem_limit: 1g
+    memswap_limit: 1g
+    environment:
+      - TZ=Asia/Kolkata
+      - HOME=/tmp
+      - RIZQ_DB=/state/rizq.db
+      - RIZQ_RULES=/rizq/rules.json
+      - RIZQ_DATA=/data
+      - OSMIUM_POOL_THREADS=1
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    volumes:
+      - ./lib:/app:ro
+      - ./rules.json:/rizq/rules.json:ro
+      - ./state:/state
+      - /data/rizq:/data
+
+  # Google Maps reader for the restaurant scan (headless Chromium, signed out). Writes state/scan/*.jsonl only.
+  #   docker compose run --rm rizq-scan area --query "halal restaurant"
+  #   docker compose run --rm rizq-scan place --input /state/scan/place-queue.json
+  rizq-scan:
+    build:
+      context: .
+      dockerfile: Dockerfile.scan
+    image: rizq-scan:latest
+    profiles: ["scan"]
+    user: "1000:1000"
+    cpus: 1.0
+    mem_limit: 1200m
+    memswap_limit: 1200m
+    shm_size: 256m
+    environment:
+      - TZ=Asia/Kolkata
+      - HOME=/tmp
+      - RIZQ_RULES=/rizq/rules.json
+      - RIZQ_SCAN_DIR=/state/scan
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    entrypoint: ["python", "/scan/gscan.py"]
+    volumes:
+      - ./scan:/scan:ro
+      - ./rules.json:/rizq/rules.json:ro
+      - ./state/scan:/state/scan
