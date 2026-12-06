@@ -1,137 +1,104 @@
-/* ------------------------------------------------------------------ *
- *  iMad7x Homelab - visual polish
- *  Targets homepage's own classes (.service-card, .bookmark-list,
- *  .widget-container, ...). Safe to delete this file to go back to stock.
- * ------------------------------------------------------------------ */
-
 :root {
-  --hl-accent: 56 189 248;   /* sky-400 */
-  --hl-panel: 15 23 42;      /* slate-900 */
+  --lab-ink: 232 240 248;
+  --lab-muted: 166 186 205;
+  --lab-surface: 14 26 40;
+  --lab-border: 126 163 192;
+  --lab-accent: 94 213 197;
 }
 
-/* --- Service cards ------------------------------------------------- */
-/* The stock card is dark:bg-white/5 with a flat shadow, which washes out
-   against a photo background. This gives it a frosted panel instead.     */
+body {
+  color: rgb(var(--lab-ink));
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
 .service-card {
-  background-color: rgb(var(--hl-panel) / 0.52) !important;
-  backdrop-filter: blur(10px) saturate(130%);
-  -webkit-backdrop-filter: blur(10px) saturate(130%);
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: 14px !important;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
-  transition: transform 0.18s ease, border-color 0.18s ease,
-              box-shadow 0.18s ease, background-color 0.18s ease;
+  min-width: 0;
+  background: rgb(var(--lab-surface) / 0.9) !important;
+  border: 1px solid rgb(var(--lab-border) / 0.19);
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.17);
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.service-card:hover {
-  background-color: rgb(var(--hl-panel) / 0.70) !important;
-  border-color: rgb(var(--hl-accent) / 0.50);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.60),
-              0 0 0 1px rgb(var(--hl-accent) / 0.22);
+.service-card:hover,
+.service-card:focus-within {
+  background: rgb(22 42 60 / 0.97) !important;
+  border-color: rgb(var(--lab-accent) / 0.6);
 }
 
-/* --- Typography inside cards --------------------------------------- */
 .service-name {
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  color: rgb(var(--lab-ink)) !important;
+  font-weight: 650;
+  letter-spacing: -0.015em;
 }
 
 .service-description {
-  opacity: 0.70;
-  font-size: 0.78rem;
+  color: rgb(var(--lab-muted)) !important;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  opacity: 1;
 }
 
-.service-icon {
-  transition: transform 0.18s ease;
-}
-
-.service-card:hover .service-icon {
-  transform: scale(1.07);
-}
-
-/* --- Group headings ------------------------------------------------- */
-/* Turns a plain text label into a proper section header, which is most of
-   what makes a long dashboard scannable.                                 */
 .service-group-name,
 .bookmark-group-name {
-  font-size: 0.78rem !important;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.92;
-  padding-bottom: 0.35rem;
-  margin-bottom: 0.45rem;
-  border-bottom: 1px solid rgb(255 255 255 / 0.10);
+  color: rgb(var(--lab-ink)) !important;
+  margin-bottom: 0.6rem;
+  font-size: 1.04rem !important;
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
 
-/* --- Bookmarks: match the service card treatment -------------------- */
-.bookmark-list a {
-  border-radius: 12px !important;
-  overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 0.07);
-  background-color: rgb(var(--hl-panel) / 0.45);
-  transition: transform 0.16s ease, border-color 0.16s ease,
-              background-color 0.16s ease;
+#launch-core7x.service-card,
+#launch-core7x .service-card {
+  border-color: rgb(var(--lab-accent) / 0.46);
+  background: linear-gradient(115deg, rgb(20 58 65 / 0.97), rgb(var(--lab-surface) / 0.93)) !important;
 }
 
-.bookmark-list a:hover {
-  transform: translateX(2px);
-  border-color: rgb(var(--hl-accent) / 0.45);
-  background-color: rgb(var(--hl-panel) / 0.65);
-}
-
-.bookmark-icon {
-  border-radius: 11px 0 0 11px !important;
-}
-
-/* --- Header info widgets -------------------------------------------- */
-.widget-container {
+[role="tablist"] {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: rgb(var(--lab-surface) / 0.86);
+  border: 1px solid rgb(var(--lab-border) / 0.2);
   border-radius: 12px;
 }
 
-.information-widget-resource {
-  padding-left: 0.25rem;
-  padding-right: 0.25rem;
+[role="tablist"] > [role="presentation"] {
+  min-width: 0;
 }
 
-/* --- Status dots ---------------------------------------------------- */
-/* The stock dot is easy to miss at a glance; a soft halo makes red pop.  */
+[role="tab"] {
+  width: 100%;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+[role="tab"][aria-selected="true"] {
+  background: rgb(var(--lab-accent) / 0.16) !important;
+  color: rgb(174 249 237) !important;
+}
+
+:where(a, button, input):focus-visible {
+  outline: 2px solid rgb(var(--lab-accent));
+  outline-offset: 2px;
+}
+
 .status-dot {
-  box-shadow: 0 0 7px currentColor;
+  box-shadow: 0 0 6px currentColor;
 }
 
-/* --- Scrollbar ------------------------------------------------------ */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+@media (max-width: 600px) {
+  .service-card {
+    min-height: 54px;
+  }
+  [role="tablist"] {
+    width: 100%;
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgb(255 255 255 / 0.16);
-  border-radius: 8px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgb(255 255 255 / 0.30);
-}
-
-/* --- Accessibility --------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .service-card,
-  .service-icon,
-  .bookmark-list a {
+  .service-card {
     transition: none;
-  }
-  .service-card:hover,
-  .bookmark-list a:hover {
-    transform: none;
-  }
-  .service-card:hover .service-icon {
-    transform: none;
   }
 }

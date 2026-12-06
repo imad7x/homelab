@@ -51,10 +51,6 @@
       "service": "http://192.168.0.10:8090"
     },
     {
-      "hostname": "jobs.[[private:DOMAIN]]",
-      "service": "http://192.168.0.10:8095"
-    },
-    {
       "hostname": "7xjobs.com",
       "originRequest": {},
       "service": "http://192.168.0.10:8095"
@@ -70,10 +66,15 @@
       "service": "http://192.168.0.10:8091"
     },
     {
+      "hostname": "pc.[[private:DOMAIN]]",
+      "originRequest": {},
+      "service": "http://192.168.0.10:8088"
+    },
+    {
       "service": "http_status:404"
     }
   ],
-  "version": 41,
+  "version": 43,
   "warp-routing": {
     "enabled": false
   }

@@ -1,32 +1,19 @@
----
-# For configuration options and examples, please see:
-# https://gethomepage.dev/configs/info-widgets/
-
-# Filter services as you type, or search the web with the same box.
 - search:
     provider: duckduckgo
     focus: false
     target: _blank
-
 - resources:
     label: System
     cpu: true
-    memory: true     # was commented out - the header had a CPU bar and no RAM bar
+    memory: true
     uptime: true
-    network: true
-
-- resources:
-    label: Storage
-    # Only paths mounted into the homepage container can be read. compose.yaml
-    # mounts /data (the mergerfs pool spanning disk1 + disk2), so that is the
-    # meaningful number here - "/" would report the container's own overlayfs,
-    # not the host root.
+    network: false
     disk:
-      - /data
-
+    - /data
 - datetime:
-    text_size: xl
+    text_size: lg
     format:
       dateStyle: medium
       timeStyle: short
       hour12: false
+      timeZone: Asia/Kolkata

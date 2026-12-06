@@ -1,73 +1,66 @@
----
-# For configuration options and examples, please see:
-# https://gethomepage.dev/configs/settings/
-
-title: iMad7x Homelab (LAN)
-favicon: https://johnbwoodruff.com/img/homelab.png
-
-headerStyle: boxedWidgets
-statusStyle: dot          # compact status dots instead of text labels
-useEqualHeights: true     # stops cards in a row from jittering to different heights
+title: iMad7x Homelab
+favicon: /images/core7x.svg
+headerStyle: clean
+statusStyle: dot
+useEqualHeights: true
 target: _blank
 theme: dark
-color: neutral
-
-# Served from ./config/images/bg.jpg. Previously this pulled a JPEG from
-# styles.redditmedia.com on every page load - slow, and the page lost its
-# background entirely whenever that host was unreachable.
+color: slate
 background:
   image: /images/bg.jpg
-  blur: sm       # sm, md, xl
-  saturate: 70   # 0, 50, 100
-  brightness: 50 # 0, 50, 75
-  opacity: 90    # 0-100
-
-# Type anywhere on the page to filter services by name or description, then hit
-# enter to jump straight to one. This is the fastest way to navigate once you
-# have twenty-odd tiles.
+  blur: md
+  saturate: 50
+  brightness: 50
+  opacity: 38
 quicklaunch:
   searchDescriptions: true
   showSearchSuggestions: true
-  hideInternetSearch: false
+  hideInternetSearch: true
   hideVisitURL: false
-
-# Group order and widths. Every group in services.yaml is listed so none falls back to a default width.
 layout:
-  Media:
+  Start here:
+    tab: Home
     style: row
     columns: 4
-    icon: mdi-play-circle
-  Downloads:
+    icon: mdi-view-dashboard-outline
+  Household:
+    tab: Home
     style: row
-    columns: 4
-    icon: mdi-download-circle
-  Finance:
-    style: row
-    columns: 4
-    icon: mdi-cash-multiple
-  Home:
-    style: row
-    columns: 4
+    columns: 3
     icon: mdi-home-heart
   7xjobs:
+    tab: Work
     style: row
-    columns: 4
+    columns: 3
     icon: mdi-briefcase-outline
-  Public Site:
+  Website:
+    tab: Work
     style: row
-    columns: 4
+    columns: 3
     icon: mdi-web
-  Infrastructure:
+  Watch and listen:
+    tab: Media
     style: row
-    columns: 4
-    icon: mdi-server-network
+    columns: 3
+    icon: mdi-play-circle-outline
+  Downloads:
+    tab: Media
+    style: row
+    columns: 3
+    icon: mdi-download-circle-outline
   Monitoring:
+    tab: Server
     style: row
-    columns: 4
+    columns: 3
     icon: mdi-chart-areaspline
-
-providers:
-  # NOTE: unused - there is no weather widget configured in widgets.yaml. Add
-  # latitude/longitude to an openweathermap widget there to make use of it, or
-  # drop this key. It is also stored in plaintext; see HOMEPAGE_VAR_* in the docs.
-  openweathermap: [[secret:HOMEPAGE_OPENWEATHERMAP]]
+  Infrastructure:
+    tab: Server
+    style: row
+    columns: 3
+    icon: mdi-server-network
+  Finance administration:
+    tab: Server
+    style: row
+    columns: 3
+    icon: mdi-cash-multiple
+description: Quick access to home, work, media and the lab

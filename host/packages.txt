@@ -1,7 +1,10 @@
+apparmor-profiles
+apparmor-utils
 apt-transport-https
 base-files
 bash
 bsdutils
+bubblewrap
 ca-certificates
 containerd.io
 curl

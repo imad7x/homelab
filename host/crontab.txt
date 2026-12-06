@@ -40,3 +40,4 @@
 # Memos (Keep-style notes): nightly local backup to /mnt/disk2/backups/memos
 57 3 * * * /docker/memos/backup.sh >> /docker/memos/backup.log 2>&1
 23 2 24 * * /docker/rizq/monthly.sh >> /docker/rizq/logs/monthly.log 2>&1
+45 4 * * * XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/finance/backup.py >> /mnt/disk2/backups/finance/backup.log 2>&1

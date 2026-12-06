@@ -1,268 +1,208 @@
----
-# LAN start page (homepage-lan, :3010). Every link is a 192.168.0.10 address; nothing here goes
-# through the tunnel. Tiles with server/container show a live dot and CPU/RAM (docker.yaml).
-# Cleaned up 2026-11-21: Home Assistant, Prometheus and simpleparty gone; Bookshelf, 7xjobs added.
-# Downloaders run on demand (core7x Server > Health > On demand, 2 h idle stop), so their API
-# widgets were dropped: they showed errors whenever the containers were stopped.
-
-- Media:
-    - Jellyfin:
-        icon: jellyfin.png
-        href: http://192.168.0.10:8096
-        description: Media Server
-        server: my-docker
-        container: jellyfin
-        siteMonitor: http://192.168.0.10:8096
-        # Widget off: Jellyfin 12 dropped the /emby/ route homepage still calls (no upstream fix yet).
-    - Jellyseerr:
-        icon: jellyseerr.png
-        href: http://192.168.0.10:5055
-        description: Requests (approving one starts the downloaders)
-        server: my-docker
-        container: jellyseerr
-    - Jellystat:
-        icon: jellystat.png
-        href: http://192.168.0.10:3003
-        description: Watch History & Stats
-        server: my-docker
-        container: jellystat
-    - Movies:
-        icon: mdi-movie-open-star-outline
-        href: http://192.168.0.10:8089
-        description: What to Watch Next
-        server: my-docker
-        container: movies
-        siteMonitor: http://192.168.0.10:8089/api/ping
-    - Navidrome:
-        icon: navidrome.png
-        href: http://192.168.0.10:4533
-        description: Music Server
-        server: my-docker
-        container: navidrome
-        widget:
-          type: navidrome
-          url: http://192.168.0.10:4533
-          user: imad7x
-          salt: [[secret:HOMEPAGE_SALT]]
-          token: [[secret:HOMEPAGE_TOKEN]]
-    - Bookshelf:
-        icon: readarr.png
-        href: http://192.168.0.10:8787
-        description: Books (Readarr fork), always on
-        server: my-docker
-        container: bookshelf
-        siteMonitor: http://192.168.0.10:8787
-
-- Downloads:
-    - Sonarr:
-        icon: sonarr.png
-        href: http://192.168.0.10:8989
-        description: TV Shows · on demand
-        server: my-docker
-        container: sonarr
-    - Radarr:
-        icon: radarr.png
-        href: http://192.168.0.10:7878
-        description: Movies · on demand
-        server: my-docker
-        container: radarr
-    - Bazarr:
-        icon: bazarr.png
-        href: http://192.168.0.10:6767
-        description: Subtitles · on demand
-        server: my-docker
-        container: bazarr
-    - Prowlarr:
-        icon: prowlarr.png
-        href: http://192.168.0.10:9696
-        description: Indexers · on demand
-        server: my-docker
-        container: prowlarr
-    - qBittorrent:
-        icon: qbittorrent.png
-        href: http://192.168.0.10:8080
-        description: Torrents · on demand
-        server: my-docker
-        container: qbittorrent
-    - FlareSolverr:
-        icon: flaresolverr.png
-        href: http://192.168.0.10:8191
-        description: Cloudflare Solver · on demand
-        server: my-docker
-        container: flaresolverr
-    - Soulseek:
-        icon: slskd.png
-        href: http://192.168.0.10:5030
-        description: P2P Music · on demand
-        server: my-docker
-        container: slskd
-
-- Finance:
-    - Finances:
-        icon: mdi-finance
-        href: http://192.168.0.10:8085
-        description: Balances, Spending, Loans & Ask
-        server: my-docker
-        container: finance-app
-        siteMonitor: http://192.168.0.10:8085/api/ping
-    - Firefly III:
-        icon: firefly-iii.png
-        href: http://192.168.0.10:3002
-        description: Household Ledger
-        server: my-docker
-        container: firefly
-        siteMonitor: http://192.168.0.10:3002
-    - Bank Mail Importer:
-        icon: mdi-email-sync-outline
-        description: Reads Bank Mail Every 15 Min
-        server: my-docker
-        container: finance-ingest
-
-- Home:
-    - Gym:
-        icon: mdi-dumbbell
-        href: http://192.168.0.10:8086
-        description: Workouts, Progress & Watch Data
-        server: my-docker
-        container: gym
-        siteMonitor: http://192.168.0.10:8086/api/ping
-        widget:
-          type: customapi
-          url: http://192.168.0.10:8086/api/summary
-          refreshInterval: 300000
-          mappings:
-            - field: week_done
-              label: Days This Week
-              format: number
-            - field: streak_weeks
-              label: Week Streak
-              format: number
-    - Family Health:
-        icon: mdi-heart-pulse
-        href: http://192.168.0.10:8090
-        description: Lab Reports, Trends & Doctor Chat
-        server: my-docker
-        container: health
-        siteMonitor: http://192.168.0.10:8090/api/ping
-    - Plants:
-        icon: mdi-sprout
-        href: http://192.168.0.10:8087
-        description: Watering & Care Guide
-        server: my-docker
-        container: plants
-        siteMonitor: http://192.168.0.10:8087/api/ping
-    - core7x:
-        icon: /images/core7x.svg
-        href: http://192.168.0.10:8093
-        description: AI Sessions, Limits & Server
-        siteMonitor: http://192.168.0.10:8093/api/me
-
+- Start here:
+  - core7x:
+      icon: /images/core7x.svg
+      href: http://192.168.0.10:8093
+      description: AI chats, projects, alerts and server controls
+      siteMonitor: http://192.168.0.10:8093/api/me
+      id: launch-core7x
+  - Finances:
+      icon: mdi-finance
+      href: http://192.168.0.10:8085
+      description: Accounts, statements and home loan
+      siteMonitor: http://192.168.0.10:8085/api/ping
+  - Memos:
+      icon: mdi-note-text-outline
+      href: https://memos.lan.[[private:DOMAIN]]
+      description: Notes and checklists
+  - Vaultwarden:
+      icon: mdi-shield-key-outline
+      href: https://vault.lan.[[private:DOMAIN]]
+      description: Password vault
+- Household:
+  - Gym:
+      icon: mdi-dumbbell
+      href: http://192.168.0.10:8086
+      description: Workouts and progress
+      siteMonitor: http://192.168.0.10:8086/api/ping
+      widget:
+        type: customapi
+        url: http://192.168.0.10:8086/api/summary
+        refreshInterval: 300000
+        mappings:
+        - field: week_done
+          label: Days This Week
+          format: number
+        - field: streak_weeks
+          label: Week Streak
+          format: number
+  - Family Health:
+      icon: mdi-heart-pulse
+      href: http://192.168.0.10:8090
+      description: Reports and trends
+      siteMonitor: http://192.168.0.10:8090/api/ping
+  - Plants:
+      icon: mdi-sprout
+      href: http://192.168.0.10:8087
+      description: Watering and plant care
+      siteMonitor: http://192.168.0.10:8087/api/ping
 - 7xjobs:
-    - 7xjobs:
-        icon: mdi-briefcase-search-outline
-        href: http://192.168.0.10:8095
-        description: Job Search (public site)
-        server: my-docker
-        container: jobs-react
-        siteMonitor: http://192.168.0.10:8095
-    - 7xResume:
-        icon: mdi-file-account
-        href: http://192.168.0.10:8095/resume/build/
-        description: Resume Builder (public)
-        server: my-docker
-        container: resume-public
-        siteMonitor: http://192.168.0.10:8095/resume/build/api/ping
-    - 7xjobs Visitors:
-        icon: mdi-account-eye-outline
-        href: http://192.168.0.10:8097
-        description: Visits & Resume Funnel
-        server: my-docker
-        container: jobs-visitors
-        siteMonitor: http://192.168.0.10:8097
-    - Crawler:
-        icon: mdi-spider-web
-        description: Job Crawler
-        server: my-docker
-        container: jobs-crawler
-
-- Public Site:
-    - Landing Page:
-        icon: mdi-web
-        href: http://192.168.0.10:3000
-        description: Public Start Page
-        server: my-docker
-        container: landing
-    - Visitors:
-        icon: mdi-account-eye-outline
-        href: http://192.168.0.10:3011
-        description: Who Opened the Public Page
-        server: my-docker
-        container: landing-visitors
-
-- Infrastructure:
-    - Updates:
-        icon: mdi-package-up
-        href: http://192.168.0.10:8084
-        description: Container Updates · Daily
-        server: my-docker
-        container: updater
-        widget:
-          type: customapi
-          url: http://192.168.0.10:8084/api/summary
-          refreshInterval: 300000
-          mappings:
-            - field: available
-              label: Available
-              format: number
-            - field: last_check
-              label: Checked
-              format: relativeDate
-    - Pi-hole:
-        icon: pi-hole.png
-        href: http://192.168.0.10:8081/admin
-        description: DNS & Ad Blocking
-        server: my-docker
-        container: pihole
-    - ntfy:
-        icon: ntfy.png
-        href: http://192.168.0.10:8094
-        description: Phone Alerts
-        server: my-docker
-        container: ntfy
-        siteMonitor: http://192.168.0.10:8094/v1/health
-    - Cloudflare Tunnel:
-        icon: cloudflare-zero-trust.png
-        href: https://one.dash.cloudflare.com
-        description: Public Ingress
-        server: my-docker
-        container: cloudflared_tunnel
-    - Cloudflared DoH:
-        icon: cloudflare.png
-        description: DNS-over-HTTPS Resolver
-        server: my-docker
-        container: cloudflared
-
+  - 7xjobs:
+      icon: mdi-briefcase-search-outline
+      href: http://192.168.0.10:8095
+      description: Job Search (public site)
+      siteMonitor: http://192.168.0.10:8095
+  - 7xResume:
+      icon: mdi-file-account
+      href: http://192.168.0.10:8095/resume/build/
+      description: Resume Builder (public)
+      siteMonitor: http://192.168.0.10:8095/resume/build/api/ping
+  - 7xjobs Visitors:
+      icon: mdi-account-eye-outline
+      href: http://192.168.0.10:8097
+      description: Visits & Resume Funnel
+      siteMonitor: http://192.168.0.10:8097
+  - Crawler:
+      icon: mdi-spider-web
+      description: Job Crawler
+      href: http://192.168.0.10:3001/d/7xlab/my-lab?var-container=jobs-crawler
+- Website:
+  - Landing Page:
+      icon: mdi-web
+      href: http://192.168.0.10:3000
+      description: Public Start Page
+      siteMonitor: http://192.168.0.10:3000
+  - Visitors:
+      icon: mdi-account-eye-outline
+      href: http://192.168.0.10:3011
+      description: Who Opened the Public Page
+      siteMonitor: http://192.168.0.10:3011
+- Watch and listen:
+  - Jellyfin:
+      icon: jellyfin.png
+      href: http://192.168.0.10:8096
+      description: Media Server
+      siteMonitor: http://192.168.0.10:8096
+  - Jellyseerr:
+      icon: jellyseerr.png
+      href: http://192.168.0.10:5055
+      description: Requests (approving one starts the downloaders)
+      siteMonitor: http://192.168.0.10:5055
+  - Jellystat:
+      icon: jellystat.png
+      href: http://192.168.0.10:3003
+      description: Watch History & Stats
+      siteMonitor: http://192.168.0.10:3003
+  - Movies:
+      icon: mdi-movie-open-star-outline
+      href: http://192.168.0.10:8089
+      description: What to Watch Next
+      siteMonitor: http://192.168.0.10:8089/api/ping
+  - Navidrome:
+      icon: navidrome.png
+      href: http://192.168.0.10:4533
+      description: Music Server
+      siteMonitor: http://192.168.0.10:4533
+      widget:
+        type: navidrome
+        url: http://192.168.0.10:4533
+        user: imad7x
+        salt: [[secret:HOMEPAGE_SALT]]
+        token: [[secret:HOMEPAGE_TOKEN]]
+  - Bookshelf:
+      icon: readarr.png
+      href: http://192.168.0.10:8787
+      description: Books (Readarr fork), always on
+      siteMonitor: http://192.168.0.10:8787
+- Downloads:
+  - Sonarr:
+      icon: sonarr.png
+      href: http://192.168.0.10:8989
+      description: TV Shows · on demand
+      siteMonitor: http://192.168.0.10:8989
+  - Radarr:
+      icon: radarr.png
+      href: http://192.168.0.10:7878
+      description: Movies · on demand
+      siteMonitor: http://192.168.0.10:7878
+  - Bazarr:
+      icon: bazarr.png
+      href: http://192.168.0.10:6767
+      description: Subtitles · on demand
+      siteMonitor: http://192.168.0.10:6767
+  - Prowlarr:
+      icon: prowlarr.png
+      href: http://192.168.0.10:9696
+      description: Indexers · on demand
+      siteMonitor: http://192.168.0.10:9696
+  - qBittorrent:
+      icon: qbittorrent.png
+      href: http://192.168.0.10:8080
+      description: Torrents · on demand
+      siteMonitor: http://192.168.0.10:8080
+  - FlareSolverr:
+      icon: flaresolverr.png
+      href: http://192.168.0.10:8191
+      description: Cloudflare Solver · on demand
+      siteMonitor: http://192.168.0.10:8191
+  - Soulseek:
+      icon: slskd.png
+      href: http://192.168.0.10:5030
+      description: P2P Music · on demand
+      siteMonitor: http://192.168.0.10:5030
 - Monitoring:
-    - Grafana:
-        icon: grafana.png
-        href: http://192.168.0.10:3001/d/7xlab/my-lab
-        description: Dashboards
-        server: my-docker
-        container: grafana
-    - Scrutiny:
-        icon: scrutiny.png
-        href: http://192.168.0.10:8083
-        description: Disk S.M.A.R.T. Health
-        server: my-docker
-        container: scrutiny
-    - cAdvisor:
-        icon: cadvisor.png
-        href: http://192.168.0.10:8082
-        description: Container Metrics
-        server: my-docker
-        container: cadvisor
-    - VictoriaMetrics:
-        icon: victoriametrics.png
-        description: Metrics Store & Alerts (host only)
-        server: my-docker
-        container: victoriametrics
+  - Lab Atlas:
+      icon: mdi-map-outline
+      href: http://192.168.0.10:8093/#/atlas
+      description: How the lab is set up
+  - Grafana:
+      icon: grafana.png
+      href: http://192.168.0.10:3001/d/7xlab/my-lab
+      description: Dashboards
+      siteMonitor: http://192.168.0.10:3001/d/7xlab/my-lab
+  - Scrutiny:
+      icon: scrutiny.png
+      href: http://192.168.0.10:8083
+      description: Disk S.M.A.R.T. Health
+      siteMonitor: http://192.168.0.10:8083
+  - cAdvisor:
+      icon: cadvisor.png
+      href: http://192.168.0.10:8082
+      description: Container Metrics
+      siteMonitor: http://192.168.0.10:8082
+  - VictoriaMetrics:
+      icon: victoriametrics.png
+      description: Metrics Store & Alerts (host only)
+      href: http://192.168.0.10:3001/d/7xlab/my-lab?var-container=victoriametrics
+- Infrastructure:
+  - Updates:
+      icon: mdi-package-up
+      href: http://127.0.0.1:8084
+      description: Container updates through the SSH tunnel
+  - Pi-hole:
+      icon: pi-hole.png
+      href: http://192.168.0.10:8081/admin
+      description: DNS & Ad Blocking
+      siteMonitor: http://192.168.0.10:8081/admin
+  - ntfy:
+      icon: ntfy.png
+      href: http://192.168.0.10:8094
+      description: Phone Alerts
+      siteMonitor: http://192.168.0.10:8094/v1/health
+  - Cloudflare Tunnel:
+      icon: cloudflare-zero-trust.png
+      href: https://one.dash.cloudflare.com
+      description: Public Ingress
+  - Cloudflared DoH:
+      icon: cloudflare.png
+      description: DNS-over-HTTPS Resolver
+      href: http://192.168.0.10:3001/d/7xlab/my-lab?var-container=cloudflared
+- Finance administration:
+  - Firefly III:
+      icon: firefly-iii.png
+      href: http://192.168.0.10:3002
+      description: Household Ledger
+      siteMonitor: http://192.168.0.10:3002
+  - Bank Mail Importer:
+      icon: mdi-email-sync-outline
+      description: Reads Bank Mail Every 15 Min
+      href: http://192.168.0.10:3001/d/7xlab/my-lab?var-container=finance-ingest
