@@ -1,0 +1,6 @@
+.cache
+state
+server
+web/node_modules
+web/src
+worker

@@ -1,0 +1,27 @@
+# Coach: a Python tutor that teaches one concept at a time, diagnoses wrong answers and keeps a learner model
+# (~/projects/self-learn/coach/PLAN.md). React page + Rust server; the AI and the Python runs are done by the
+# host worker /docker/coach/worker (systemd user service coach-worker), never by this container.
+#
+#   on the LAN:  http://192.168.0.10:8098
+#   build:       ./build.sh   (capped builds), then  docker compose up -d
+#   log:         docker logs coach;  worker: /docker/coach/worker/state/worker.log
+services:
+  coach:
+    build: .
+    image: coach:latest
+    container_name: coach
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "8098:8098"
+    environment:
+      - TZ=Asia/Kolkata
+    volumes:
+      - ./state:/state
+    cpus: 0.5
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8098/api/ping"]
+      interval: 60s
+      timeout: 5s
+      retries: 3

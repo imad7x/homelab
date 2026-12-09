@@ -36,6 +36,7 @@ network-manager
 nodejs
 samba
 shim-signed
+socat
 speedtest-cli
 ssh
 tailscale

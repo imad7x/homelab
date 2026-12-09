@@ -9,14 +9,12 @@
 # Pi-hole weekly digest for Grafana (/docker/monitoring/pihole-digest): finalises last week, refreshes this week.
 10 5 * * * /usr/bin/python3 /docker/monitoring/pihole-digest/pihole_digest.py >> $HOME/.local/state/pihole-digest.log 2>&1
 45 * * * * /docker/jellyfin/servarr/scripts/jellyfin-franchises.sh >> /docker/jellyfin/logs/franchises.log 2>&1
-# core7x portal-down safety net (/docker/ntfy/portal-watch.sh): pushes straight to ntfy once per outage.
-*/10 * * * * /docker/ntfy/portal-watch.sh
-*/5 * * * * /docker/lab-ai/later --run-due >> /docker/lab-ai/portal/state/later.log 2>&1
+*/5 * * * * /docker/lab-ai/later --run-due >> /docker/lab-ai/state/later.log 2>&1
 # Family Health: nightly local backup of state/ to /mnt/disk2/backups/health
 40 3 * * * /docker/health/backup.sh >> /docker/health/ai/state/backup.log 2>&1
 # landing visitor sky: push new stars to the phone (skyctl, /docker/landing/sky)
 */10 * * * * /usr/bin/python3 /docker/landing/sky/skyctl.py notify >/dev/null 2>&1
-# Weekly public-site review (/docker/landing/tools/site-review.py): security + feature ideas, ntfy summary.
+# Weekly public-site review (/docker/landing/tools/site-review.py): security + feature ideas, core7x notify summary.
 45 5 * * 1 /usr/bin/python3 /docker/landing/tools/site-review.py >> /docker/landing/logs/site-review.log 2>&1
 17 3 * * 0 XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/lab-ai/cleanup --notify >> /docker/lab-ai/state/cleanup/cron.log 2>&1
 47 3 * * * XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/lab-ai/cleanup --apply --trash-only >> /docker/lab-ai/state/cleanup/cron.log 2>&1
@@ -41,3 +39,9 @@
 57 3 * * * /docker/memos/backup.sh >> /docker/memos/backup.log 2>&1
 23 2 24 * * /docker/rizq/monthly.sh >> /docker/rizq/logs/monthly.log 2>&1
 45 4 * * * XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/finance/backup.py >> /mnt/disk2/backups/finance/backup.log 2>&1
+29 4 1,11,21 * * XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 /docker/lab-ai/atlas-map --quiet >> /docker/lab-ai/state/atlas/cron.log 2>&1
+# core7x nightly sweep: runs under Autopilot from 2026-12-09 (autopilot loop sweep, due from 01:00 since 2026-12-09, first in the queue); the old 01:30 line is gone.
+# Autopilot governor, LIVE from 2026-12-09 (owner): logs each decision to state/autopilot-decisions.jsonl and starts the chosen card (one job at a time); `autopilot off` stops
+3-59/10 * * * * /usr/bin/flock -n /docker/lab-ai/state/.autopilot-tick.lock nice -n 10 /usr/bin/python3 -I /docker/lab-ai/autopilot tick >/dev/null 2>>/docker/lab-ai/state/autopilot-tick.err
+# Weekly notes report (/docker/lab-ai/memory-report): notes nobody opened in 21 days, on the Board; moves nothing.
+37 4 * * 0 XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 /docker/lab-ai/memory-report --board >> /docker/lab-ai/state/memory-report.log 2>&1

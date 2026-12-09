@@ -14,7 +14,7 @@ python3 tools/homelab_sync.py sync --push 2>&1 | tee -a "$out"; a=${PIPESTATUS[0
 tools/private_mirrors.sh --init 2>&1 | tee -a "$out"; b=${PIPESTATUS[0]}
 [ "$a" -eq 0 ] && [ "$b" -eq 0 ] && exit 0
 
-tok=$(grep -m1 '^NOTIFY_TOKEN=' /docker/lab-ai/portal/secrets.env 2>/dev/null | cut -d= -f2-)
+tok=$(grep -m1 '^NOTIFY_TOKEN=' /docker/core7x/secrets.env 2>/dev/null | cut -d= -f2-)
 if [ -n "$tok" ]; then
   body=$(grep -E 'FAILED|failed|not pushed|not private|gitleaks|no clone|^  ' "$out" | head -8)
   python3 -c 'import json,sys; print(json.dumps({"source":"github-sync","title":"GitHub sync failed",

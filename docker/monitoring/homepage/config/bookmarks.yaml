@@ -1,7 +1,0 @@
----
-# For configuration options and examples, please see:
-# https://gethomepage.dev/configs/bookmarks
-#
-# Empty on purpose: this is the public page, and the old "(local)" groups were
-# 192.168.0.10 links. They live as tiles on homepage-lan (port 3010) now.
-[]

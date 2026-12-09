@@ -41,7 +41,8 @@ mirror() {   # mirror REPO public|private SOURCE [DOCS_DIR]
              -exec grep -hE '^[A-Za-z_][A-Za-z0-9_]*=' {} + 2>/dev/null |
            grep -iE '^[A-Za-z0-9_]*(pass|secret|token|key|pin|cookie|cred|auth|salt|private|jks)[A-Za-z0-9_]*=|=[a-z+]+://[^/:@]*:[^@]+@' |
            cut -d= -f2- | tr -d "\"'" | awk 'length >= 8')
-  gitleaks dir "$dir" --no-banner --redact --exit-code 3 --log-level error >/dev/null 2>&1
+  # $CONF/gitleaksignore: fingerprints of findings checked by hand and accepted (one per line)
+  gitleaks dir "$dir" --no-banner --redact --exit-code 3 --log-level error -i "$CONF/gitleaksignore" >/dev/null 2>&1
   [ $? -eq 3 ] && { echo "$name: gitleaks found something (run: gitleaks dir $dir --redact)"; bad=1; }
   if [ "$vis" = public ] && ! python3 "$(dirname "$0")/public_gate.py" "$dir"; then
     echo "$name: personal details found (listed above)"; bad=1

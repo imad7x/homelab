@@ -2,7 +2,7 @@
   - core7x:
       icon: /images/core7x.svg
       href: http://192.168.0.10:8093
-      description: AI chats, projects, alerts and server controls
+      description: Board, AI sessions, plans and alerts
       siteMonitor: http://192.168.0.10:8093/api/me
       id: launch-core7x
   - Finances:
@@ -183,11 +183,6 @@
       href: http://192.168.0.10:8081/admin
       description: DNS & Ad Blocking
       siteMonitor: http://192.168.0.10:8081/admin
-  - ntfy:
-      icon: ntfy.png
-      href: http://192.168.0.10:8094
-      description: Phone Alerts
-      siteMonitor: http://192.168.0.10:8094/v1/health
   - Cloudflare Tunnel:
       icon: cloudflare-zero-trust.png
       href: https://one.dash.cloudflare.com
