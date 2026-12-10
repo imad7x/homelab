@@ -7,9 +7,9 @@ writes /docker/monitoring/grafana/provisioning/dashboards/ai-usage.json, which G
 picks up within 10 s. UI edits are allowed but re-running this script overwrites them.
 --check runs every panel query against the snapshot for the last 30 days and prints row counts.
 
-Data source (provisioned from /docker/monitoring/grafana/ai-usage.yml):
-  ai-usage  SQLite (frser-sqlite-datasource) on a snapshot of the lab AI gateway's ledger
-            (/docker/lab-ai), rewritten every 5 minutes. One row per model call in `calls`,
+Data source (provisioned from /docker/monitoring/grafana/lab.yml):
+  lab       SQLite (frser-sqlite-datasource) on a snapshot of the lab database, the AI gateway's ledger
+            (/docker/lab-ai), rewritten every 5 minutes (shared with the Windows PC dashboard). One row per model call in `calls`,
             plan limits over time in `limits`, display names in `pools`.
 
 Pool and plan names come from the `pools` table, never from this file: series are split
@@ -22,9 +22,9 @@ import sqlite3
 import sys
 from pathlib import Path
 
-OUT = Path("/docker/monitoring/grafana/provisioning/dashboards/ai-usage.json")
+OUT = Path(os.environ.get("DASH_OUT_DIR", "/docker/monitoring/grafana/provisioning/dashboards")) / "ai-usage.json"
 DB = Path(os.environ.get("AI_USAGE_DB", "/docker/lab-ai/state/grafana/ledger.db"))
-DS = {"type": "frser-sqlite-datasource", "uid": "ai-usage"}
+DS = {"type": "frser-sqlite-datasource", "uid": "lab"}
 
 BLUE, ORANGE, AQUA = "#3987e5", "#d95926", "#199e70"          # categorical slots 1-3
 GOOD, WARN, CRIT = "#0ca30c", "#fab219", "#d03b3b"             # status

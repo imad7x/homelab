@@ -851,7 +851,9 @@ def cmd_sync(args):
         areas = sorted({'/'.join(c.lstrip('-').split('/')[:2]) for c in changed}) or ['README']
         git('commit', '-q', '-m', f'Sync from live: {", ".join(areas)[:200]}')
         print('committed', git('rev-parse', '--short', 'HEAD').stdout.strip())
-    git('push', '-q', '-u', 'origin', 'main')
+    push = git('push', '-q', '-u', 'origin', 'main', check=False)
+    if push.returncode:        # say why: GitHub's own message (a commit made on GitHub, a refused file...)
+        sys.exit('git push failed: ' + (push.stderr.strip() or f'exit {push.returncode}')[-600:])
     print('bundles uploaded:', ', '.join(upload(bundles(b))) or 'none changed')
 
 

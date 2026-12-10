@@ -1,0 +1,25 @@
+# Lab database (AI Usage + Windows PC dashboards): ledger.db is the AI gateway's 5-minute copy of the lab database
+# /docker/lab-ai/state/ledger.db (AI calls and plan limits, plus the Windows PC's pc_samples/pc_events from `pc tick`),
+# written into /docker/lab-ai/state/grafana and mounted read-only. SQLite plugin frser-sqlite-datasource.
+# Replaces ai-usage.yml + windows-pc.yml (2026-12-10); the two old sources are removed below.
+apiVersion: 1
+
+deleteDatasources:
+  - name: AI Usage
+    orgId: 1
+  - name: Windows PC
+    orgId: 1
+  # Pi-hole Digest (Pi-hole Weekly dashboard) removed by the owner 2026-12-10; kept here so a restart deletes it.
+  - name: Pi-hole Digest
+    orgId: 1
+
+datasources:
+  - name: Lab
+    uid: lab
+    type: frser-sqlite-datasource
+    access: proxy
+    jsonData:
+      path: /var/lib/lab-ai/ledger.db
+      pathPrefix: 'file:'
+      pathOptions: mode=ro
+    editable: false

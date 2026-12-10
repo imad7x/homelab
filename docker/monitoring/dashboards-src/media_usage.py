@@ -205,14 +205,14 @@ place(stat("Transcoding now", sql("SELECT count(*) FROM report.now_playing() WHE
            desc="Sessions the server is converting on the fly. Transcoding costs CPU; direct play costs nothing.",
            steps=[(1, AMBER)], color_mode="value"), 4, 4, 4)
 place(stat("Jellyfin streaming out",
-           prom('sum(rate(container_network_transmit_bytes_total{name="jellyfin"}[2m])) * 8', "Jellyfin", instant=True),
+           prom('sum(rate(container_network_transmit_bytes_total{name="jellyfin"}[5m])) * 8', "Jellyfin", instant=True),
            unit="bps", desc="Network traffic leaving the Jellyfin container (streams to your devices).",
            decimals=1), 8, 4, 4)
 place(stat("qBittorrent downloading",
-           prom('sum(rate(container_network_receive_bytes_total{name="qbittorrent"}[2m])) * 8', "Download", instant=True),
+           prom('sum(rate(container_network_receive_bytes_total{name="qbittorrent"}[5m])) * 8', "Download", instant=True),
            unit="bps", desc="Download speed of qBittorrent right now.", decimals=1), 12, 4, 4)
 place(stat("qBittorrent uploading",
-           prom('sum(rate(container_network_transmit_bytes_total{name="qbittorrent"}[2m])) * 8', "Upload", instant=True),
+           prom('sum(rate(container_network_transmit_bytes_total{name="qbittorrent"}[5m])) * 8', "Upload", instant=True),
            unit="bps", desc="Upload (seeding) speed of qBittorrent right now. Capped at 6 MB/s in qBittorrent.",
            decimals=1), 16, 4, 4)
 place(stat("Last played",
@@ -504,7 +504,7 @@ dashboard = {
     "timezone": "browser",
     "editable": True,
     "graphTooltip": 1,
-    "refresh": "1m",
+    "refresh": "5m",
     "time": {"from": "now-30d", "to": "now"},
     "schemaVersion": 41,
     "version": 1,

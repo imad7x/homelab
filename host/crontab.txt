@@ -6,8 +6,6 @@
 # Lab AI gateway (/docker/lab-ai): 127.0.0.1:8092, one model per app job + one ledger. It, core7x and the gym/health AI workers are
 # systemd user services (Restart=always, since 2026-12-04); this @reboot line is only a fallback for when lingering is off.
 @reboot sleep 50 && /docker/lab-ai/start.sh --boot
-# Pi-hole weekly digest for Grafana (/docker/monitoring/pihole-digest): finalises last week, refreshes this week.
-10 5 * * * /usr/bin/python3 /docker/monitoring/pihole-digest/pihole_digest.py >> $HOME/.local/state/pihole-digest.log 2>&1
 45 * * * * /docker/jellyfin/servarr/scripts/jellyfin-franchises.sh >> /docker/jellyfin/logs/franchises.log 2>&1
 */5 * * * * /docker/lab-ai/later --run-due >> /docker/lab-ai/state/later.log 2>&1
 # Family Health: nightly local backup of state/ to /mnt/disk2/backups/health

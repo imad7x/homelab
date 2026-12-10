@@ -10,7 +10,7 @@
   "timezone": "browser",
   "editable": true,
   "graphTooltip": 1,
-  "refresh": "1m",
+  "refresh": "5m",
   "time": {
     "from": "now-30d",
     "to": "now"

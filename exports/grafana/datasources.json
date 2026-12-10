@@ -3,27 +3,6 @@
     "access": "proxy",
     "basicAuth": false,
     "database": "",
-    "id": 11,
-    "isDefault": false,
-    "jsonData": {
-      "path": "/var/lib/lab-ai/ledger.db",
-      "pathOptions": "mode=ro",
-      "pathPrefix": "file:"
-    },
-    "name": "AI Usage",
-    "orgId": 1,
-    "readOnly": true,
-    "type": "frser-sqlite-datasource",
-    "typeLogoUrl": "public/plugins/frser-sqlite-datasource/img/logo.svg",
-    "typeName": "SQLite",
-    "uid": "ai-usage",
-    "url": "",
-    "user": ""
-  },
-  {
-    "access": "proxy",
-    "basicAuth": false,
-    "database": "",
     "id": 3,
     "isDefault": false,
     "jsonData": {
@@ -95,20 +74,20 @@
     "access": "proxy",
     "basicAuth": false,
     "database": "",
-    "id": 8,
+    "id": 13,
     "isDefault": false,
     "jsonData": {
-      "path": "/var/lib/pihole-digest/digest.db",
+      "path": "/var/lib/lab-ai/ledger.db",
       "pathOptions": "mode=ro",
       "pathPrefix": "file:"
     },
-    "name": "Pi-hole Digest",
+    "name": "Lab",
     "orgId": 1,
     "readOnly": true,
     "type": "frser-sqlite-datasource",
     "typeLogoUrl": "public/plugins/frser-sqlite-datasource/img/logo.svg",
     "typeName": "SQLite",
-    "uid": "pihole-digest",
+    "uid": "lab",
     "url": "",
     "user": ""
   },
@@ -198,27 +177,6 @@
     "typeLogoUrl": "public/plugins/yesoreyeram-infinity-datasource/img/icon.svg",
     "typeName": "Infinity",
     "uid": "sonarr-api",
-    "url": "",
-    "user": ""
-  },
-  {
-    "access": "proxy",
-    "basicAuth": false,
-    "database": "",
-    "id": 12,
-    "isDefault": false,
-    "jsonData": {
-      "path": "/var/lib/lab-ai/pc.db",
-      "pathOptions": "mode=ro",
-      "pathPrefix": "file:"
-    },
-    "name": "Windows PC",
-    "orgId": 1,
-    "readOnly": true,
-    "type": "frser-sqlite-datasource",
-    "typeLogoUrl": "public/plugins/frser-sqlite-datasource/img/logo.svg",
-    "typeName": "SQLite",
-    "uid": "windows-pc",
     "url": "",
     "user": ""
   }

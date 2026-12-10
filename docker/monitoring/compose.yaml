@@ -46,11 +46,9 @@ services:
       # its UID, breaking the panels on the existing dashboards.
       - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
       - monitoring_grafana_data:/var/lib/grafana
-      # Pi-hole Weekly dashboard: digest.db written by pihole-digest/pihole_digest.py
-      - ./pihole-digest:/var/lib/pihole-digest:ro
       # Health & Training dashboard: health.db written by the gym app (/docker/gym/app/analysis.py)
       - /docker/gym/state/grafana:/var/lib/gym:ro
-      # AI Usage dashboard: ledger.db snapshot written by the lab AI gateway (/docker/lab-ai)
+      # Lab datasource (AI Usage + Windows PC dashboards): ledger.db snapshot written by the lab AI gateway (/docker/lab-ai)
       - /docker/lab-ai/state/grafana:/var/lib/lab-ai:ro
     # The Finance dashboard reads Firefly's database (finance-db, which is only
     # reachable on the finance stack's network) as the read-only grafana_ro.
@@ -60,8 +58,10 @@ services:
       - ./grafana-media.env       # Media Usage dashboard: Seerr/Radarr/Sonarr API keys
     environment:
       # Infinity: JSON API datasource used by Media Usage (Seerr requests, Radarr/Sonarr history)
-      # SQLite: reads the Pi-hole weekly digest (pihole-digest/digest.db) and the gym app's health.db
+      # SQLite: reads the gym app's health.db and the lab database copy (AI Usage, Windows PC)
       - GF_PLUGINS_PREINSTALL_SYNC=yesoreyeram-infinity-datasource,frser-sqlite-datasource
+      # Built-in plugins no dashboard uses, not loaded (each ran its own process; about 300 MB together; owner 2026-12-10)
+      - GF_PLUGINS_DISABLE_PLUGINS=cloudwatch,loki,elasticsearch,grafana-pyroscope-datasource,stackdriver,influxdb,mssql,mysql,jaeger,zipkin,tempo,opentsdb,grafana-lokiexplore-app,grafana-exploretraces-app,grafana-pyroscope-app
     networks:
       - default
       - finance
@@ -84,6 +84,10 @@ services:
       - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($|/)'
       - '--collector.hwmon'
       - '--collector.thermal_zone'
+      # Docker's per-container veth devices come and go with every container restart (75 a day): leave them out
+      # so they stop adding new series (owner 2026-12-10). The network panels already exclude them.
+      - '--collector.netdev.device-exclude=^veth'
+      - '--collector.netclass.ignored-devices=^veth'
     volumes:
       - /proc:/host/proc:ro
       - /sys:/host/sys:ro
