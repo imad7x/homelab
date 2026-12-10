@@ -1,45 +1,30 @@
-# Optional: keep the USB data disks out of standby. Both measured ACTIVE on
-# 2026-09-22, so this is insurance only - see disk-keepalive.sh for why.
-# Catch anything the Sonarr/Radarr import hooks missed (manual copies, failed hooks).
-*/30 * * * * /docker/jellyfin/servarr/scripts/jellyfin-prewarm.sh --all >> /docker/jellyfin/logs/prewarm.log 2>&1
-17 4 * * * $HOME/github/homelab/tools/sync.sh >> $HOME/.local/state/homelab-sync.log 2>&1
-# Lab AI gateway (/docker/lab-ai): 127.0.0.1:8092, one model per app job + one ledger. It, core7x and the gym/health AI workers are
-# systemd user services (Restart=always, since 2026-12-04); this @reboot line is only a fallback for when lingering is off.
+*/30 * * * * /docker/lab-ai/cronfail jellyfin-prewarm -- /docker/jellyfin/servarr/scripts/jellyfin-prewarm.sh --all >> /docker/jellyfin/logs/prewarm.log 2>&1
+17 4 * * * /docker/lab-ai/cronfail homelab-sync -- $HOME/github/homelab/tools/sync.sh >> $HOME/.local/state/homelab-sync.log 2>&1
 @reboot sleep 50 && /docker/lab-ai/start.sh --boot
-45 * * * * /docker/jellyfin/servarr/scripts/jellyfin-franchises.sh >> /docker/jellyfin/logs/franchises.log 2>&1
-*/5 * * * * /docker/lab-ai/later --run-due >> /docker/lab-ai/state/later.log 2>&1
-# Family Health: nightly local backup of state/ to /mnt/disk2/backups/health
-40 3 * * * /docker/health/backup.sh >> /docker/health/ai/state/backup.log 2>&1
-# landing visitor sky: push new stars to the phone (skyctl, /docker/landing/sky)
-*/10 * * * * /usr/bin/python3 /docker/landing/sky/skyctl.py notify >/dev/null 2>&1
-# Weekly public-site review (/docker/landing/tools/site-review.py): security + feature ideas, core7x notify summary.
-45 5 * * 1 /usr/bin/python3 /docker/landing/tools/site-review.py >> /docker/landing/logs/site-review.log 2>&1
-17 3 * * 0 XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/lab-ai/cleanup --notify >> /docker/lab-ai/state/cleanup/cron.log 2>&1
-47 3 * * * XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/lab-ai/cleanup --apply --trash-only >> /docker/lab-ai/state/cleanup/cron.log 2>&1
-37 1 * * 0 /usr/bin/python3 /docker/jobs/ai/find-hiring-pages.py >> /data/jobs/discovery/log/weekly.log 2>&1
-5 4 * * * nice -n 19 ionice -c3 /docker/jobs/backup.sh >> /docker/jobs/logs/backup.log 2>&1
-# 7xjobs: copy the site guard's blocks to Cloudflare so blocked addresses are turned away at the edge (v20)
-*/2 * * * * /usr/bin/flock -n /docker/jobs/logs/.edge-guard.lock /usr/bin/python3 -I /docker/jobs/cloudflare/edge-guard.py sync --apply >> /docker/jobs/logs/edge-guard.log 2>&1
-# 7xjobs v22 AI company finder (ai/find-companies.py): names 12 segments a lane, then checks them; stops at 80% of a Google pool
-43 2 * * * /usr/bin/flock -n /docker/jobs/logs/ai/.lock /usr/bin/python3 /docker/jobs/ai/find-companies.py run --limit 12 >> /docker/jobs/logs/ai/cron.log 2>&1
-*/10 * * * * /usr/bin/python3 -I /docker/lab-ai/ondemand check >> /docker/lab-ai/state/ondemand.log 2>&1
-# agy model list: notify when Gemini 4 Hydrogen (or any model) appears or goes (2026-11-14)
-23 11 * * * /usr/bin/python3 -I /docker/lab-ai/model-watch >> /docker/lab-ai/state/model-watch.log 2>&1
-*/2 * * * * /usr/bin/python3 -I /docker/lab-ai/ondemand requests >> /docker/lab-ai/state/ondemand.log 2>&1
-*/5 * * * * XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=512M nice -n 19 ionice -c3 /docker/landing/tools/music >> /docker/landing/logs/music.log 2>&1
-# Windows PC (/docker/lab-ai/pc/pc): one probe a minute -> pc.db (energy, who, events), auto-sleep of a PC the lab AI woke, core7x + Grafana data.
-* * * * * /docker/lab-ai/pc/pc tick >/dev/null 2>>/docker/lab-ai/state/pc/tick.err
-*/5 * * * * /usr/bin/python3 -I /docker/jellyfin/servarr/books-convert/convert.py >> /docker/jellyfin/logs/books-convert.log 2>&1
-*/2 * * * * /usr/bin/python3 -I /docker/jellyfin/servarr/books-finder/finder.py >> /docker/jellyfin/logs/books-finder.log 2>&1
-# Vaultwarden (passwords): nightly local backup to /mnt/disk2/backups/vaultwarden
-50 3 * * * /docker/vaultwarden/backup.sh >> /docker/vaultwarden/backup.log 2>&1
-# Memos (Keep-style notes): nightly local backup to /mnt/disk2/backups/memos
-57 3 * * * /docker/memos/backup.sh >> /docker/memos/backup.log 2>&1
-23 2 24 * * /docker/rizq/monthly.sh >> /docker/rizq/logs/monthly.log 2>&1
-45 4 * * * XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/finance/backup.py >> /mnt/disk2/backups/finance/backup.log 2>&1
-29 4 1,11,21 * * XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 /docker/lab-ai/atlas-map --quiet >> /docker/lab-ai/state/atlas/cron.log 2>&1
-# core7x nightly sweep: runs under Autopilot from 2026-12-09 (autopilot loop sweep, due from 01:00 since 2026-12-09, first in the queue); the old 01:30 line is gone.
-# Autopilot governor, LIVE from 2026-12-09 (owner): logs each decision to state/autopilot-decisions.jsonl and starts the chosen card (one job at a time); `autopilot off` stops
-3-59/10 * * * * /usr/bin/flock -n /docker/lab-ai/state/.autopilot-tick.lock nice -n 10 /usr/bin/python3 -I /docker/lab-ai/autopilot tick >/dev/null 2>>/docker/lab-ai/state/autopilot-tick.err
-# Weekly notes report (/docker/lab-ai/memory-report): notes nobody opened in 21 days, on the Board; moves nothing.
-37 4 * * 0 XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 /docker/lab-ai/memory-report --board >> /docker/lab-ai/state/memory-report.log 2>&1
+45 * * * * /docker/lab-ai/cronfail jellyfin-franchises -- /docker/jellyfin/servarr/scripts/jellyfin-franchises.sh >> /docker/jellyfin/logs/franchises.log 2>&1
+*/5 * * * * /docker/lab-ai/cronfail later -- /docker/lab-ai/later --run-due >> /docker/lab-ai/state/later.log 2>&1
+40 3 * * * /docker/lab-ai/cronfail health-backup -- /docker/health/backup.sh >> /docker/health/ai/state/backup.log 2>&1
+*/10 * * * * /docker/lab-ai/cronfail sky-notify -- /usr/bin/python3 /docker/landing/sky/skyctl.py notify >/dev/null 2>&1
+45 5 * * 1 /docker/lab-ai/cronfail site-review -- /usr/bin/python3 /docker/landing/tools/site-review.py >> /docker/landing/logs/site-review.log 2>&1
+17 3 * * 0 XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail cleanup -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/lab-ai/cleanup --notify >> /docker/lab-ai/state/cleanup/cron.log 2>&1
+47 3 * * * XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail cleanup-trash -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/lab-ai/cleanup --apply --trash-only >> /docker/lab-ai/state/cleanup/cron.log 2>&1
+37 1 * * 0 /docker/lab-ai/cronfail find-hiring-pages -- /usr/bin/python3 /docker/jobs/ai/find-hiring-pages.py >> /data/jobs/discovery/log/weekly.log 2>&1
+5 4 * * * nice -n 19 ionice -c3 /docker/lab-ai/cronfail jobs-backup -- /docker/jobs/backup.sh >> /docker/jobs/logs/backup.log 2>&1
+*/2 * * * * /usr/bin/flock -n /docker/jobs/logs/.edge-guard.lock /docker/lab-ai/cronfail edge-guard -- /usr/bin/python3 -I /docker/jobs/cloudflare/edge-guard.py sync --apply >> /docker/jobs/logs/edge-guard.log 2>&1
+43 2 * * * /usr/bin/flock -n /docker/jobs/logs/ai/.lock /docker/lab-ai/cronfail find-companies -- /usr/bin/python3 /docker/jobs/ai/find-companies.py run --limit 12 >> /docker/jobs/logs/ai/cron.log 2>&1
+*/10 * * * * /docker/lab-ai/cronfail ondemand-check -- /usr/bin/python3 -I /docker/lab-ai/ondemand check >> /docker/lab-ai/state/ondemand.log 2>&1
+23 11 * * * /docker/lab-ai/cronfail model-watch -- /usr/bin/python3 -I /docker/lab-ai/model-watch >> /docker/lab-ai/state/model-watch.log 2>&1
+*/2 * * * * /docker/lab-ai/cronfail ondemand-requests -- /usr/bin/python3 -I /docker/lab-ai/ondemand requests >> /docker/lab-ai/state/ondemand.log 2>&1
+*/5 * * * * XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail music -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=512M nice -n 19 ionice -c3 /docker/landing/tools/music >> /docker/landing/logs/music.log 2>&1
+* * * * * /docker/lab-ai/cronfail pc-tick -- /docker/lab-ai/pc/pc tick >/dev/null 2>>/docker/lab-ai/state/pc/tick.err
+*/5 * * * * /docker/lab-ai/cronfail books-convert -- /usr/bin/python3 -I /docker/jellyfin/servarr/books-convert/convert.py >> /docker/jellyfin/logs/books-convert.log 2>&1
+*/2 * * * * /docker/lab-ai/cronfail books-finder -- /usr/bin/python3 -I /docker/jellyfin/servarr/books-finder/finder.py >> /docker/jellyfin/logs/books-finder.log 2>&1
+50 3 * * * /docker/lab-ai/cronfail vaultwarden-backup -- /docker/vaultwarden/backup.sh >> /docker/vaultwarden/backup.log 2>&1
+57 3 * * * /docker/lab-ai/cronfail memos-backup -- /docker/memos/backup.sh >> /docker/memos/backup.log 2>&1
+45 4 * * * XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail finance-backup -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/finance/backup.py >> /mnt/disk2/backups/finance/backup.log 2>&1
+29 4 1,11,21 * * XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail atlas-map -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 /docker/lab-ai/atlas-map --quiet >> /docker/lab-ai/state/atlas/cron.log 2>&1
+3-59/10 * * * * /usr/bin/flock -n /docker/lab-ai/state/.autopilot-tick.lock nice -n 10 /docker/lab-ai/cronfail autopilot-tick -- /usr/bin/python3 -I /docker/lab-ai/autopilot tick >/dev/null 2>>/docker/lab-ai/state/autopilot-tick.err
+37 4 * * 0 XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail memory-report -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 /docker/lab-ai/memory-report --board >> /docker/lab-ai/state/memory-report.log 2>&1
+*/5 * * * * /docker/lab-ai/cronfail alert-cards -- /usr/bin/python3 -I /docker/lab-ai/cronfail alerts >> /docker/lab-ai/state/cronfail/alerts.log 2>&1
+# t134: nightly backup of app state with no other backup (gym movies coach core7x pc7x landing jellyfin lab-ai) to /mnt/disk2/backups/apps, 14 days
+25 3 * * * XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail apps-backup -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/lab-ai/backup/apps-backup.py >> /mnt/disk2/backups/apps/backup.log 2>&1

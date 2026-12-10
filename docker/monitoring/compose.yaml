@@ -2,6 +2,8 @@ services:
   victoriametrics:
     image: victoriametrics/victoria-metrics:v1.153.0
     container_name: victoriametrics
+    cpus: 1.0  # t142 cap (LAB.md house rule)
+    mem_limit: 1g
     restart: unless-stopped
     cpu_shares: 256
     ports:
@@ -22,6 +24,8 @@ services:
   vmalert:
     image: victoriametrics/vmalert:v1.153.0
     container_name: vmalert
+    cpus: 0.25  # t142 cap (LAB.md house rule)
+    mem_limit: 128m
     restart: unless-stopped
     command:
       - '-datasource.url=http://victoriametrics:8428'
@@ -29,12 +33,17 @@ services:
       - '-remoteRead.url=http://victoriametrics:8428'
       - '-rule=/etc/vmalert/rules/*.yml'
       - '-evaluationInterval=15s'
+      # t228: alerting rules (t179) need a notifier; alerts are kept in VM via
+      # remoteWrite (ALERTS series) and cronfail opens cards, so no Alertmanager.
+      - '-notifier.blackhole'
     volumes:
       - ./victoriametrics/rules:/etc/vmalert/rules:ro
 
   grafana:
     image: grafana/grafana
     container_name: grafana
+    cpus: 1.0  # t142 cap (LAB.md house rule)
+    mem_limit: 768m
     ports:
       - 3001:3000
     restart: unless-stopped
@@ -74,6 +83,8 @@ services:
   node-exporter:
     image: prom/node-exporter:latest
     container_name: node-exporter
+    cpus: 0.25  # t142 cap (LAB.md house rule)
+    mem_limit: 128m
     network_mode: host      # Prometheus scrapes 192.168.0.10:9100
     user: root
     restart: unless-stopped
@@ -96,6 +107,8 @@ services:
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:v0.49.1  # Do not use 'latest'
     container_name: cadvisor
+    cpus: 0.5  # t142 cap (LAB.md house rule)
+    mem_limit: 384m
     # CPU saving: sample every 60s (default is 1s-2s per container), docker containers only,
     # and skip the costly per-cpu / disk-usage / diskIO metrics (dashboards use network only).
     command:
@@ -105,8 +118,8 @@ services:
       - --docker_only=true
       - --store_container_labels=false
       - --disable_metrics=percpu,disk,diskIO,referenced_memory,cpu_topology,resctrl,udp,advtcp,sched,hugetlb,memory_numa,tcp,process
-    ports:
-      - 8082:8080
+    # No host port (t245, owner 2026-12-10): it runs privileged with the Docker socket, so only the monitoring
+    # network reaches it (VictoriaMetrics scrapes cadvisor:8080). Its numbers are in Grafana.
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:rw
@@ -122,6 +135,8 @@ services:
   scrutiny:
     image: ghcr.io/analogj/scrutiny:v0.9.4-omnibus
     container_name: scrutiny
+    cpus: 0.5  # t142 cap (LAB.md house rule)
+    mem_limit: 512m
     ports:
       - 8083:8080
     restart: unless-stopped
@@ -145,6 +160,8 @@ services:
   smartctl-exporter:
     image: quay.io/prometheuscommunity/smartctl-exporter:v0.14.0
     container_name: smartctl-exporter
+    cpus: 0.25  # t142 cap (LAB.md house rule)
+    mem_limit: 128m
     user: root          # image defaults to a non-root user, which cannot open the devices
     ports:
       - 9633:9633

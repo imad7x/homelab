@@ -45,6 +45,12 @@
       href: http://192.168.0.10:8087
       description: Watering and plant care
       siteMonitor: http://192.168.0.10:8087/api/ping
+- Learn:
+  - Coach:
+      icon: mdi-school-outline
+      href: http://192.168.0.10:8098
+      description: Tutor for Python, Go and Kubernetes
+      siteMonitor: http://192.168.0.10:8098/api/ping
 - 7xjobs:
   - 7xjobs:
       icon: mdi-briefcase-search-outline
@@ -164,11 +170,6 @@
       href: http://192.168.0.10:8083
       description: Disk S.M.A.R.T. Health
       siteMonitor: http://192.168.0.10:8083
-  - cAdvisor:
-      icon: cadvisor.png
-      href: http://192.168.0.10:8082
-      description: Container Metrics
-      siteMonitor: http://192.168.0.10:8082
   - VictoriaMetrics:
       icon: victoriametrics.png
       description: Metrics Store & Alerts (host only)

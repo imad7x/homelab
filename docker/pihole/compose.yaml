@@ -18,6 +18,8 @@ services:
   
   pihole:
     container_name: pihole
+    cpus: 1.0  # t142 cap (LAB.md house rule)
+    mem_limit: 512m
     image: pihole/pihole:latest
     depends_on:
       - cloudflared
@@ -65,16 +67,24 @@ services:
     container_name: flaresolverr
     environment:
       - LOG_LEVEL=info
-    ports:
-      - 8191:8191
+    # No published port (card t84, 2026-12-10): it was open to the whole LAN on :8191. Its only client, Prowlarr,
+    # reaches it on servarrnetwork at http://172.39.0.20:8191. Undo: compose.yaml.before-t84.
     dns:
       - 172.20.0.2
     networks:
       pihole_net:
         ipv4_address: 172.20.0.20
+      servarrnetwork:
+        ipv4_address: 172.39.0.20
+    # Headless Chromium per request; caps stop a runaway (house rule).
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
     restart: unless-stopped
 
 networks:
+  servarrnetwork:
+    external: true
   pihole_net:
     driver: bridge
     ipam:

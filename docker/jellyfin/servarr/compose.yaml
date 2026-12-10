@@ -9,6 +9,8 @@ services:
   qbittorrent:
     image: lscr.io/linuxserver/qbittorrent:latest
     container_name: qbittorrent
+    cpus: 1.0  # t142 cap (LAB.md house rule)
+    mem_limit: 1g
     restart: unless-stopped
     environment:
       - PUID=${PUID}
@@ -29,6 +31,8 @@ services:
   prowlarr:
     image: lscr.io/linuxserver/prowlarr:latest
     container_name: prowlarr
+    cpus: 0.5  # t142 cap (LAB.md house rule)
+    mem_limit: 512m
     environment:
       - PUID=${PUID}
       - PGID=${PGID}
@@ -49,6 +53,8 @@ services:
   sonarr:
     image: lscr.io/linuxserver/sonarr:latest
     container_name: sonarr
+    cpus: 1.0  # t142 cap (LAB.md house rule)
+    mem_limit: 768m
     restart: unless-stopped
     environment:
       - PUID=${PUID}
@@ -71,6 +77,8 @@ services:
   radarr:
     image: lscr.io/linuxserver/radarr:latest
     container_name: radarr
+    cpus: 1.0  # t142 cap (LAB.md house rule)
+    mem_limit: 768m
     restart: unless-stopped
     environment:
       - PUID=${PUID}
@@ -93,6 +101,8 @@ services:
   bazarr:
     image: lscr.io/linuxserver/bazarr:latest
     container_name: bazarr
+    cpus: 0.5  # t142 cap (LAB.md house rule)
+    mem_limit: 512m
     restart: unless-stopped
     environment:
       - PUID=${PUID}
@@ -170,6 +180,8 @@ services:
 
   jellyseerr:
     container_name: jellyseerr
+    cpus: 0.5  # t142 cap (LAB.md house rule)
+    mem_limit: 768m
     image: ghcr.io/seerr-team/seerr:latest
     init: true
     environment:

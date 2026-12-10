@@ -28,6 +28,11 @@ layout:
     style: row
     columns: 3
     icon: mdi-home-heart
+  Learn:
+    tab: Home
+    style: row
+    columns: 3
+    icon: mdi-school-outline
   7xjobs:
     tab: Work
     style: row

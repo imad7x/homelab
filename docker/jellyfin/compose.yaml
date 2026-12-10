@@ -2,6 +2,8 @@ services:
   jellyfin:
     image: lscr.io/linuxserver/jellyfin:latest
     container_name: jellyfin
+    cpus: 3.0  # t142 cap (LAB.md house rule)
+    mem_limit: 3g
     environment:
       - PUID=1000
       - PGID=1000
@@ -22,6 +24,8 @@ services:
   jellystat-db:
     image: postgres:16-alpine
     container_name: jellystat-db
+    cpus: 0.5  # t142 cap (LAB.md house rule)
+    mem_limit: 512m
     restart: unless-stopped
     env_file: ./jellystat/jellystat.env
     environment:
@@ -38,6 +42,8 @@ services:
   jellystat:
     image: cyfershepard/jellystat:latest
     container_name: jellystat
+    cpus: 0.5  # t142 cap (LAB.md house rule)
+    mem_limit: 512m
     restart: unless-stopped
     env_file: ./jellystat/jellystat.env
     environment:
