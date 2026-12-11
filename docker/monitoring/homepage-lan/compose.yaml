@@ -18,6 +18,7 @@ services:
       # settings.yaml's background is /images/bg.jpg; Homepage serves /images/
       # from public/images, not from config/.
       - ./config/images:/app/public/images:ro
+    env_file: homepage.env   # widget secrets, mode 600 (t273 X1)
     environment:
       - PUID=1000
       - PGID=1000

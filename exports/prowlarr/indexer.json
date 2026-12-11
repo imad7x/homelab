@@ -914,7 +914,10 @@
     "supportsRss": true,
     "supportsSearch": true,
     "tags": [
-      3
+      3,
+      4,
+      5,
+      6
     ]
   },
   {
@@ -1196,7 +1199,10 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      4,
+      5
+    ]
   },
   {
     "added": "2026-11-24T20:14:58Z",
@@ -1454,7 +1460,10 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      5,
+      6
+    ]
   },
   {
     "added": "2026-10-24T08:59:19Z",
@@ -2009,7 +2018,10 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      5,
+      6
+    ]
   },
   {
     "added": "2026-11-24T20:14:58Z",
@@ -2371,7 +2383,11 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      4,
+      5,
+      6
+    ]
   },
   {
     "added": "2026-11-24T20:15:13Z",
@@ -3324,7 +3340,8 @@
     "supportsRss": true,
     "supportsSearch": true,
     "tags": [
-      3
+      3,
+      5
     ]
   },
   {
@@ -5570,7 +5587,11 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      4,
+      5,
+      6
+    ]
   },
   {
     "added": "2026-11-24T20:18:59Z",
@@ -5942,7 +5963,9 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      5
+    ]
   },
   {
     "added": "2026-11-24T20:19:09Z",
@@ -9733,7 +9756,11 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      4,
+      5,
+      6
+    ]
   },
   {
     "added": "2025-10-10T19:22:55Z",
@@ -10369,7 +10396,11 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      4,
+      5,
+      6
+    ]
   },
   {
     "added": "2026-06-18T22:40:39Z",
@@ -11458,7 +11489,11 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      4,
+      5,
+      6
+    ]
   },
   {
     "added": "2026-11-24T20:19:15Z",
@@ -11833,7 +11868,10 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      4,
+      5
+    ]
   },
   {
     "added": "2026-11-24T20:20:26Z",
@@ -12560,7 +12598,11 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      4,
+      5,
+      6
+    ]
   },
   {
     "added": "2026-11-24T20:20:13Z",
@@ -13262,7 +13304,10 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      5,
+      6
+    ]
   },
   {
     "added": "2026-11-24T20:22:00Z",
@@ -13518,7 +13563,9 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      4
+    ]
   },
   {
     "added": "2026-11-24T20:22:00Z",
@@ -13911,10 +13958,10 @@
     "indexerUrls": [
       "https://www.darkfox8.cc/",
       "https://www.vidlox.mom/",
-      "https://www.wikibox.ws/",
+      "https://www.wikibox.mom/",
       "https://www.sharkibox.ws/",
       "https://www.worldivx.ws/",
-      "https://www.workino.ws/",
+      "https://www.workino.mom/",
       "https://www.oxtorrent8.cc/",
       "https://www.torrent911.mom/"
     ],
@@ -13987,6 +14034,7 @@
       "https://ww2-wikibox.officiel.cc/",
       "https://ww3-wikibox.officiel.cc/",
       "https://ww4-wikibox.officiel.cc/",
+      "https://www.wikibox.ws/",
       "https://sharkibox.pw/",
       "https://sharkibox.ws/",
       "https://ww1.fit/sharkibox/",
@@ -14032,6 +14080,7 @@
       "https://ww2-workino.officiel.cc/",
       "https://ww3-workino.officiel.cc/",
       "https://ww4-workino.officiel.cc/",
+      "https://www.workino.ws/",
       "https://oxtorrent5.ws/",
       "https://oxtorrent.win/",
       "https://oxtorrent.lat/",
@@ -14078,7 +14127,11 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      4,
+      5,
+      6
+    ]
   },
   {
     "added": "2026-09-29T18:42:52Z",
@@ -14315,7 +14368,9 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      6
+    ]
   },
   {
     "added": "2026-11-24T20:22:00Z",
@@ -14635,6 +14690,9 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      5,
+      6
+    ]
   }
 ]

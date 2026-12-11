@@ -15,7 +15,6 @@
 */10 * * * * /docker/lab-ai/cronfail ondemand-check -- /usr/bin/python3 -I /docker/lab-ai/ondemand check >> /docker/lab-ai/state/ondemand.log 2>&1
 23 11 * * * /docker/lab-ai/cronfail model-watch -- /usr/bin/python3 -I /docker/lab-ai/model-watch >> /docker/lab-ai/state/model-watch.log 2>&1
 */2 * * * * /docker/lab-ai/cronfail ondemand-requests -- /usr/bin/python3 -I /docker/lab-ai/ondemand requests >> /docker/lab-ai/state/ondemand.log 2>&1
-*/5 * * * * XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail music -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=512M nice -n 19 ionice -c3 /docker/landing/tools/music >> /docker/landing/logs/music.log 2>&1
 * * * * * /docker/lab-ai/cronfail pc-tick -- /docker/lab-ai/pc/pc tick >/dev/null 2>>/docker/lab-ai/state/pc/tick.err
 */5 * * * * /docker/lab-ai/cronfail books-convert -- /usr/bin/python3 -I /docker/jellyfin/servarr/books-convert/convert.py >> /docker/jellyfin/logs/books-convert.log 2>&1
 */2 * * * * /docker/lab-ai/cronfail books-finder -- /usr/bin/python3 -I /docker/jellyfin/servarr/books-finder/finder.py >> /docker/jellyfin/logs/books-finder.log 2>&1
@@ -32,3 +31,7 @@
 7,37 * * * * /docker/lab-ai/cronfail resume-pass -- /docker/resume/relay/refresh-pass.sh >> $HOME/.local/state/resume-pass.log 2>&1
 # FlareSolverr keeps browser leftovers in its in-memory /tmp (card t334, 2026-12-11): weekly restart clears them.
 23 5 * * 0 /docker/lab-ai/cronfail flaresolverr-restart -- docker restart flaresolverr >/dev/null 2>&1
+# t346 (owner 12-11): Jellyfin box watchdog (rejoin jellyfin-fw's network after a restart; hourly box proof) + new-device sign-in mails
+*/5 * * * * /docker/lab-ai/cronfail jellyfin-box -- /docker/jellyfin/fw/watch.sh >> /docker/jellyfin/logs/jellyfin-box.log 2>&1
+*/5 * * * * /docker/lab-ai/cronfail jellyfin-alerts -- /usr/bin/python3 -I /docker/jellyfin/alerts/new-devices.py >> /docker/jellyfin/logs/signin-alerts.log 2>&1
+41 5 * * * /docker/landing/tools/prune-logs.sh  # privacy: raw visit logs kept 90 days (website, 2026-12-12)

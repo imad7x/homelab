@@ -621,7 +621,9 @@
     "infoLink": "https://wiki.servarr.com/prowlarr/supported#readarr",
     "name": "Bookshelf",
     "syncLevel": "fullSync",
-    "tags": []
+    "tags": [
+      4
+    ]
   },
   {
     "configContract": "RadarrSettings",
@@ -1248,7 +1250,9 @@
     "infoLink": "https://wiki.servarr.com/prowlarr/supported#radarr",
     "name": "Radarr",
     "syncLevel": "fullSync",
-    "tags": []
+    "tags": [
+      6
+    ]
   },
   {
     "configContract": "SonarrSettings",
@@ -2421,7 +2425,9 @@
     "infoLink": "https://wiki.servarr.com/prowlarr/supported#sonarr",
     "name": "Sonarr",
     "syncLevel": "fullSync",
-    "tags": []
+    "tags": [
+      5
+    ]
   },
   {
     "configContract": "WhisparrSettings",

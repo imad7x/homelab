@@ -1,10 +1,6 @@
----
 # For configuration options and examples, please see:
 # https://gethomepage.dev/configs/docker/
 
-# The socket is already mounted read-only in compose.yaml and the container runs
-# as root, so no extra permissions are needed. With this enabled, every service
-# that declares `server: my-docker` + `container: <name>` gets a live running/
-# stopped indicator plus CPU and memory stats.
-my-docker:
-  socket: /var/run/docker.sock
+# No Docker servers: the read-only socket mount was removed on purpose on 2026-12-06 (no service here declares
+# `server: my-docker`), and the leftover entry logged "ENOENT /var/run/docker.sock" every few hours (night review
+# M1, card t276, 2026-12-11). Old entry: my-docker: {socket: /var/run/docker.sock}

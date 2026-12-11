@@ -130,17 +130,23 @@ services:
       - --docker_only=true
       - --store_container_labels=false
       - --disable_metrics=percpu,disk,diskIO,referenced_memory,cpu_topology,resctrl,udp,advtcp,sched,hugetlb,memory_numa,tcp,process
-    # No host port (t245, owner 2026-12-10): it runs privileged with the Docker socket, so only the monitoring
-    # network reaches it (VictoriaMetrics scrapes cadvisor:8080). Its numbers are in Grafana.
+    # No host port (t245, owner 2026-12-10): only the monitoring network reaches it (VictoriaMetrics scrapes
+    # cadvisor:8080). Its numbers are in Grafana.
+    # Fleet audit 2026-12-11 (owner OK): no privileged, only the Docker socket instead of all of /var/run read-write
+    # (that held the containerd, systemd and Tailscale sockets). Back: /tmp/fleetfix/monitoring-compose.yaml.bak
     volumes:
       - /:/rootfs:ro
-      - /var/run:/var/run:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
       - /sys:/sys:ro
       - /var/lib/docker/:/var/lib/docker:ro
       - /dev/disk/:/dev/disk:ro
     devices:
       - /dev/kmsg
-    privileged: true
+    cap_add:
+      - SYSLOG      # read /dev/kmsg for OOM-kill events (dmesg_restrict=1); all privileged used to give
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
     restart: unless-stopped
 
   # S.M.A.R.T. web UI + historical trends (own InfluxDB, bundled in the omnibus image).

@@ -1,22 +1,49 @@
 services:
+  # Jellyfin is boxed in (card t346, owner 2026-12-11): it sees only the two libraries, read-only, and runs inside
+  # jellyfin-fw's network namespace, whose firewall lets it answer clients and reach the internet but not open
+  # connections into the home network, the lab's containers or the tailnet (one exception: Moonfin -> Jellyseerr).
+  # Checked every 5 minutes by fw/watch.sh (cron). Undo: compose.yaml copy in lab-ai/state/backups/agents-1211/t346.
+  jellyfin-fw:
+    build: ./fw
+    image: local/jellyfin-fw:1
+    container_name: jellyfin-fw
+    cpus: 0.1
+    mem_limit: 32m
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, NET_RAW]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/run]
+    ports:   # Jellyfin's ports live here, on the namespace's owner
+      - 8096:8096
+      - 7359:7359/udp #Service Discovery
+      - 1900:1900/udp #Client Discovery
+    networks:
+      default:
+        aliases: [jellyfin]
+    restart: unless-stopped
+
   jellyfin:
-    image: lscr.io/linuxserver/jellyfin:latest
+    image: lscr.io/linuxserver/jellyfin:12.4ubu2604-ls63   # pinned: updates stay manual (owner 12-11)
     container_name: jellyfin
     cpus: 3.0  # t142 cap (LAB.md house rule)
     mem_limit: 3g
+    network_mode: service:jellyfin-fw
+    depends_on:
+      jellyfin-fw:
+        condition: service_started
+        restart: true
+    security_opt: [no-new-privileges:true]
     environment:
       - PUID=1000
       - PGID=1000
       - TZ=Asia/Kolkata
     volumes:
       - ./config:/config
-      - /data:/data
+      - /data/movies:/data/movies:ro
+      - /data/shows:/data/shows:ro
     devices:
       - /dev/dri:/dev/dri #Use for Intel QuickSync
-    ports:
-      - 8096:8096
-      - 7359:7359/udp #Service Discovery
-      - 1900:1900/udp #Client Discovery
     restart: unless-stopped
 
   # Jellystat: watch history / usage stats for Jellyfin (web UI on :3003).
@@ -42,7 +69,7 @@ services:
       retries: 5
 
   jellystat:
-    image: cyfershepard/jellystat:latest
+    image: cyfershepard/jellystat:1.1.12  # pinned (fleet audit 2026-12-11): run  pre-update jellystat  before changing this tag
     healthcheck:   # the image's own test, slower
       # 10-minute checks (owner 2026-12-11): every check makes Docker save state to the SSD; 5 s checks only while starting
       interval: 10m

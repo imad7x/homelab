@@ -29,7 +29,7 @@ services:
         ipv4_address: 172.39.0.2
 
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:latest
+    image: lscr.io/linuxserver/prowlarr:2.6.5.5623-ls162  # pinned (fleet audit 2026-12-11): run  pre-update prowlarr  before changing this tag
     container_name: prowlarr
     cpus: 0.5  # t142 cap (LAB.md house rule)
     mem_limit: 512m
@@ -51,7 +51,7 @@ services:
         ipv4_address: 172.39.0.8
 
   sonarr:
-    image: lscr.io/linuxserver/sonarr:latest
+    image: lscr.io/linuxserver/sonarr:4.0.20.3014-ls325  # pinned (fleet audit 2026-12-11): run  pre-update sonarr  before changing this tag
     container_name: sonarr
     cpus: 1.0  # t142 cap (LAB.md house rule)
     mem_limit: 768m
@@ -75,7 +75,7 @@ services:
         ipv4_address: 172.39.0.3
 
   radarr:
-    image: lscr.io/linuxserver/radarr:latest
+    image: lscr.io/linuxserver/radarr:6.4.4.10685-ls318  # pinned (fleet audit 2026-12-11): run  pre-update radarr  before changing this tag
     container_name: radarr
     cpus: 1.0  # t142 cap (LAB.md house rule)
     mem_limit: 768m
@@ -99,7 +99,7 @@ services:
         ipv4_address: 172.39.0.4
 
   bazarr:
-    image: lscr.io/linuxserver/bazarr:latest
+    image: lscr.io/linuxserver/bazarr:v1.6.2-ls369  # pinned (fleet audit 2026-12-11): run  pre-update bazarr  before changing this tag
     container_name: bazarr
     cpus: 0.5  # t142 cap (LAB.md house rule)
     mem_limit: 512m
@@ -182,7 +182,7 @@ services:
     container_name: jellyseerr
     cpus: 0.5  # t142 cap (LAB.md house rule)
     mem_limit: 768m
-    image: ghcr.io/seerr-team/seerr:latest
+    image: ghcr.io/seerr-team/seerr:v3.5.1  # pinned (fleet audit 2026-12-11): run  pre-update jellyseerr  before changing this tag
     init: true
     environment:
      - PUID=${PUID}

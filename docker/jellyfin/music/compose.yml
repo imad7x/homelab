@@ -1,6 +1,6 @@
 services:
   navidrome:
-    image: deluan/navidrome:latest
+    image: deluan/navidrome:0.64.1  # pinned (fleet audit 2026-12-11): run  pre-update navidrome  before changing this tag
     container_name: navidrome
     ports:
       - "4533:4533"

@@ -11,7 +11,7 @@
 
 services:
   vaultwarden:
-    image: vaultwarden/server:latest
+    image: vaultwarden/server:1.37.5  # pinned (fleet audit 2026-12-11): run  pre-update vaultwarden  before changing this tag
     healthcheck:   # the image's own test, slower
       # 10-minute checks (owner 2026-12-11): every check makes Docker save state to the SSD; 5 s checks only while starting
       interval: 10m

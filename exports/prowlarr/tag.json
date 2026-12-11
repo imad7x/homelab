@@ -1,6 +1,18 @@
 [
   {
+    "id": 4,
+    "label": "books"
+  },
+  {
     "id": 3,
     "label": "flare"
+  },
+  {
+    "id": 6,
+    "label": "movies"
+  },
+  {
+    "id": 5,
+    "label": "tv"
   }
 ]
