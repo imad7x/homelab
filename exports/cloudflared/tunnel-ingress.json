@@ -5,10 +5,6 @@
       "service": "http://192.168.0.10:3000"
     },
     {
-      "hostname": "jellyfin.[[private:DOMAIN]]",
-      "service": "http://192.168.0.10:8096"
-    },
-    {
       "hostname": "jellyseerr.[[private:DOMAIN]]",
       "originRequest": {},
       "service": "http://192.168.0.10:5055"
@@ -69,7 +65,7 @@
       "service": "http_status:404"
     }
   ],
-  "version": 44,
+  "version": 45,
   "warp-routing": {
     "enabled": false
   }

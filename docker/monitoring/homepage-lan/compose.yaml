@@ -4,6 +4,11 @@ services:
   # the Cloudflare tunnel - the public page on port 3000 is /docker/landing.
   homepage-lan:
     image: ghcr.io/gethomepage/homepage:latest
+    healthcheck:   # the image's own test, slower
+      # 10-minute checks (owner 2026-12-11): every check makes Docker save state to the SSD; 5 s checks only while starting
+      interval: 10m
+      start_period: 2m
+      start_interval: 5s
     container_name: homepage-lan
     ports:
       - 3010:3000

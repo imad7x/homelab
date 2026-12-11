@@ -14,6 +14,9 @@ services:
       - '-storageDataPath=/storage'
       - '-retentionPeriod=90d'
       - '-storage.minFreeDiskSpaceBytes=5GB'
+      # Save to disk every 60 s, not 5 (card t334, 2026-12-11, owner's yes): its 5 s syncs were the all-day cause
+      # of SSD journal commits. A power cut or kill loses up to the last minute. Undo: compose.yaml.before-t334-vmflush.
+      - '-inmemoryDataFlushInterval=60s'
       - '-promscrape.config=/etc/victoriametrics/scrape.yml'
     volumes:
       - ./victoriametrics:/etc/victoriametrics:ro
@@ -58,7 +61,8 @@ services:
       # Health & Training dashboard: health.db written by the gym app (/docker/gym/app/analysis.py)
       - /docker/gym/state/grafana:/var/lib/gym:ro
       # Lab datasource (AI Usage + Windows PC dashboards): ledger.db snapshot written by the lab AI gateway (/docker/lab-ai)
-      - /docker/lab-ai/state/grafana:/var/lib/lab-ai:ro
+      # On the always-on hard disk since 2026-12-11 (SSD writes); rebuilt every 30 min.
+      - /mnt/disk1/lab-ai/grafana:/var/lib/lab-ai:ro
     # The Finance dashboard reads Firefly's database (finance-db, which is only
     # reachable on the finance stack's network) as the read-only grafana_ro.
     env_file:
@@ -99,13 +103,21 @@ services:
       # so they stop adding new series (owner 2026-12-10). The network panels already exclude them.
       - '--collector.netdev.device-exclude=^veth'
       - '--collector.netclass.ignored-devices=^veth'
+      # t269: backup age + user services from lab-textfile-metrics.py (cron, every 15 min)
+      - '--collector.textfile.directory=/textfile'
     volumes:
+      - ./textfile:/textfile:ro
       - /proc:/host/proc:ro
       - /sys:/host/sys:ro
       - /:/rootfs:ro
 
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:v0.49.1  # Do not use 'latest'
+    healthcheck:   # the image's own test, slower
+      # 10-minute checks (owner 2026-12-11): every check makes Docker save state to the SSD; 5 s checks only while starting
+      interval: 10m
+      start_period: 2m
+      start_interval: 5s
     container_name: cadvisor
     cpus: 0.5  # t142 cap (LAB.md house rule)
     mem_limit: 384m

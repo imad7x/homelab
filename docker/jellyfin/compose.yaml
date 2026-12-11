@@ -34,13 +34,20 @@ services:
       - ./jellystat/db:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U jellystat -d jfstat"]
-      interval: 30s
+      # 10-minute checks (owner 2026-12-11): every check makes Docker save state to the SSD; 5 s checks only while starting
+      interval: 10m
+      start_period: 2m
+      start_interval: 5s
       timeout: 5s
       retries: 5
-      start_period: 20s
 
   jellystat:
     image: cyfershepard/jellystat:latest
+    healthcheck:   # the image's own test, slower
+      # 10-minute checks (owner 2026-12-11): every check makes Docker save state to the SSD; 5 s checks only while starting
+      interval: 10m
+      start_period: 2m
+      start_interval: 5s
     container_name: jellystat
     cpus: 0.5  # t142 cap (LAB.md house rule)
     mem_limit: 512m

@@ -1,6 +1,6 @@
-# Lab database (AI Usage + Windows PC dashboards): ledger.db is the AI gateway's 5-minute copy of the lab database
+# Lab database (AI Usage + Windows PC dashboards): ledger.db is the AI gateway's 30-minute copy of the lab database
 # /docker/lab-ai/state/ledger.db (AI calls and plan limits, plus the Windows PC's pc_samples/pc_events from `pc tick`),
-# written into /docker/lab-ai/state/grafana and mounted read-only. SQLite plugin frser-sqlite-datasource.
+# written into /mnt/disk1/lab-ai/grafana (hard disk, 2026-12-11) and mounted read-only. SQLite plugin frser-sqlite-datasource.
 # Replaces ai-usage.yml + windows-pc.yml (2026-12-10); the two old sources are removed below.
 apiVersion: 1
 

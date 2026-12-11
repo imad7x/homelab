@@ -12,6 +12,11 @@
 services:
   vaultwarden:
     image: vaultwarden/server:latest
+    healthcheck:   # the image's own test, slower
+      # 10-minute checks (owner 2026-12-11): every check makes Docker save state to the SSD; 5 s checks only while starting
+      interval: 10m
+      start_period: 2m
+      start_interval: 5s
     container_name: vaultwarden
     restart: unless-stopped
     user: "1000:1000"

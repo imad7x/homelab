@@ -24,6 +24,7 @@ Private settings live outside the repo, in ~/.config/homelab-backup/:
 import argparse
 import base64
 import collections
+import glob
 import gzip
 import hashlib
 import io
@@ -90,6 +91,7 @@ OWN_REPO = ('landing/', 'jobs/', 'finance/', 'gym/', 'health/', 'ipodesk/', 'mov
             'resume/', 'updater/', 'lab-ai/', 'lgtv/', 'phone/')
 SKIP = [
     '**/__pycache__/*', '**/*.bak*', '**/*cache*.json',
+    '*-wt-*/**/*',      # Autopilot draft worktrees (/docker/<app>-wt-<topic>): copies of an app, not their own stack (t286)
 ]
 PRUNE = {   # big data folders never worth walking
     'jellyfin/config/metadata', 'jellyfin/config/cache', 'jellyfin/config/.cache', 'jellyfin/config/log',
@@ -157,6 +159,7 @@ RANDOM_OK = [   # (path regex, key regex) reviewed: ids, public keys and templat
     (r'jellyseerr/settings\.json$', r'^(id|serverId|vapidPublic|jsonPayload)$'),
     (r'^exports/jellyfin/plugins\.json$', r'^Id$'),
     (r'configurations/Moonfin\.Server\.xml$', r'^ChecksumSha256$'),   # hash of an uploaded theme file
+    (r'compose\.ya?ml$', r'^sha256$'),   # image@sha256:<digest>: a public image id, pinned on purpose (t265, t286)
 ]
 CAMEL = r'(?:[A-Z][a-z]+[0-9]*)+|[a-z]+(?:[A-Z][a-z]+[0-9]*)+'   # setting/tag names like EnableDepth10Hevc
 KEY_BEFORE = re.compile(r'["\'<]?([A-Za-z_][\w.\\-]*)["\'>]?\s*[:=>]\s*["\']?$')
@@ -630,15 +633,31 @@ def make_tar(members):
     return gzip.compress(raw.getvalue(), mtime=0)
 
 
+HOST_SKIP = {'node_modules', '.git', '__pycache__', '.gradle', 'build', '.venv', '.next'}
+
+
+def host_files(p):
+    """One host-private.txt entry (globs allowed, e.g. ~/projects/*/memory): the file itself, or every file under a
+    folder (t271, night review B3) without caches, builds, links or files over 20 MB. A missing path gives nothing.
+    Mind the size: bundles live in 45 KB GitHub secrets (98 chunks a bundle, 100 secrets a repo)."""
+    if p.is_file():
+        yield p
+    elif p.is_dir():
+        for f in sorted(p.rglob('*')):
+            if f.is_symlink() or not f.is_file() or HOST_SKIP & set(f.relative_to(p).parts) \
+                    or f.stat().st_size > 20 * 2**20:
+                continue
+            yield f
+
+
 def bundles(b):
     groups = collections.defaultdict(dict)
     for rel in b['private']:
         p = LIVE / rel
         groups[stack_of(rel)][f'docker/{rel}'] = (read_bytes_any(p), p.stat().st_mode & 0o777)
     for src in conf_lines('host-private.txt'):
-        p = Path(os.path.expanduser(src))
-        if p.exists():
-            groups['HOST'][f'host/{p.relative_to(HOME) if p.is_relative_to(HOME) else p}'] = \
+        for p in (q for g in sorted(glob.glob(os.path.expanduser(src))) or [os.path.expanduser(src)] for q in host_files(Path(g))):
+            groups['HOST'][f'host/{p.relative_to(HOME) if p.is_relative_to(HOME) else p.relative_to("/")}'] = \
                 (read_bytes_any(p), p.stat().st_mode & 0o777)
     values = {'values': b['vault'].names, 'modes': {d: m for d, m in b['modes'].items() if d in b['public']}}
     groups['VALUES']['values.json'] = (json.dumps(values, indent=1, sort_keys=True).encode(), 0o600)

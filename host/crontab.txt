@@ -28,3 +28,7 @@
 */5 * * * * /docker/lab-ai/cronfail alert-cards -- /usr/bin/python3 -I /docker/lab-ai/cronfail alerts >> /docker/lab-ai/state/cronfail/alerts.log 2>&1
 # t134: nightly backup of app state with no other backup (gym movies coach core7x pc7x landing jellyfin lab-ai) to /mnt/disk2/backups/apps, 14 days
 25 3 * * * XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail apps-backup -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/lab-ai/backup/apps-backup.py >> /mnt/disk2/backups/apps/backup.log 2>&1
+*/15 * * * * /usr/bin/python3 /docker/monitoring/lab-textfile-metrics.py  # t269 backup+service metrics
+7,37 * * * * /docker/lab-ai/cronfail resume-pass -- /docker/resume/relay/refresh-pass.sh >> $HOME/.local/state/resume-pass.log 2>&1
+# FlareSolverr keeps browser leftovers in its in-memory /tmp (card t334, 2026-12-11): weekly restart clears them.
+23 5 * * 0 /docker/lab-ai/cronfail flaresolverr-restart -- docker restart flaresolverr >/dev/null 2>&1

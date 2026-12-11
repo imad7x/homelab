@@ -1,17 +1,20 @@
 services:
-  cloudflared:
-    container_name: cloudflared
-    image: cloudflare/cloudflared:2025.10.0
-    command: >
-      proxy-dns
-      --port 5053
-      --address 0.0.0.0
-      --upstream https://1.1.1.1/dns-query
-      --upstream https://1.0.0.1/dns-query
+  # Card t265 (2026-12-11): DoH forwarder for Pi-hole, replacing cloudflared proxy-dns (Cloudflare removed that
+  # feature for a DNS-library flaw, review O1). Same address 172.20.0.3:5053, so Pi-hole is unchanged.
+  # Config: ./dnscrypt-proxy/dnscrypt-proxy.toml (static DoH stamps: Cloudflare x2 + Quad9). Undo: compose.yaml.before-t265.
+  dnscrypt-proxy:
+    container_name: dnscrypt-proxy
+    # t265-apply.sh replaces this with the exact digest it tested (house DNS must not move on a pull).
+    image: klutchell/dnscrypt-proxy@sha256:e8e9b8a07cad4ff645d1e56154d962b587044b900411794cad38e29f1fc32a25
+    command: ["-config", "/config/dnscrypt-proxy.toml"]
+    volumes:
+      - './dnscrypt-proxy:/config:ro'
     restart: unless-stopped
-    # DNS-over-HTTPS for Pi-hole: a few MB; caps only stop a runaway (house rule, 2026-11-20).
+    read_only: true
+    # A few MB; caps only stop a runaway (house rule).
     mem_limit: 128m
     cpus: 0.5
+    pids_limit: 64
     networks:
       pihole_net:
         ipv4_address: 172.20.0.3
@@ -21,8 +24,13 @@ services:
     cpus: 1.0  # t142 cap (LAB.md house rule)
     mem_limit: 512m
     image: pihole/pihole:latest
+    healthcheck:   # the image's own test, slower
+      # 10-minute checks (owner 2026-12-11): every check makes Docker save state to the SSD; 5 s checks only while starting
+      interval: 10m
+      start_period: 3m
+      start_interval: 5s
     depends_on:
-      - cloudflared
+      - dnscrypt-proxy
     ports:
       - "53:53/tcp"
       - "53:53/udp"
@@ -76,8 +84,14 @@ services:
         ipv4_address: 172.20.0.20
       servarrnetwork:
         ipv4_address: 172.39.0.20
-    # Headless Chromium per request; caps stop a runaway (house rule).
-    mem_limit: 1g
+    # Browser scratch in memory (card t334, 2026-12-11): Chromium keeps its shared memory and throwaway profile in
+    # /tmp and rewrote about 95 MB per request onto the SSD. Peak 60 MB at once; leftover folders grow about
+    # 29 MB a day and are cleared by the weekly restart in the owner's crontab. Undo: compose.yaml.before-t334-flaresolverr.
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    # Headless Chromium per request; caps stop a runaway (house rule). 1g was always full (browser 650 MB +
+    # program pages 310 MB) and swapped; 1536m leaves room for the in-memory scratch too.
+    mem_limit: 1536m
     cpus: 1.0
     pids_limit: 256
     restart: unless-stopped
