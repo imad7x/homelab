@@ -10,6 +10,6 @@
 # /boot/efi was on /dev/nvme0n1p1 during curtin installation
 /dev/disk/by-uuid/0D22-6C75 /boot/efi vfat defaults 0 1
 /swap.img	none	swap	sw	0	0
-UUID=689b19c7-ae69-449e-b4f9-389bad073e68  /mnt/disk1  ext4  defaults  0  0
-UUID=0ad1d456-dda6-450d-a4fe-af47908a911f /mnt/disk2  ext4  defaults  0  0
-/mnt/disk* /data fuse.mergerfs defaults,allow_other,use_ino,cache.files=partial,dropcacheonclose=true,minfreespace=50G,category.create=mfs 0 0
+UUID=689b19c7-ae69-449e-b4f9-389bad073e68  /mnt/disk1  ext4  defaults,nofail,x-systemd.device-timeout=30s  0  0
+UUID=0ad1d456-dda6-450d-a4fe-af47908a911f /mnt/disk2  ext4  defaults,nofail,x-systemd.device-timeout=30s  0  0
+/mnt/disk* /data fuse.mergerfs defaults,nofail,allow_other,use_ino,cache.files=partial,dropcacheonclose=true,minfreespace=50G,category.create=mfs 0 0

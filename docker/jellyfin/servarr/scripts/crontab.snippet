@@ -4,3 +4,5 @@
 */30 * * * * /docker/jellyfin/servarr/scripts/jellyfin-prewarm.sh --all >> /docker/jellyfin/logs/prewarm.log 2>&1
 # Add new MCU / Star Wars films to their franchise collections, in release order.
 45 * * * * /docker/jellyfin/servarr/scripts/jellyfin-franchises.sh >> /docker/jellyfin/logs/franchises.log 2>&1
+# Any profile: a movie with nothing found under 2.5 GB after 1 h moves to "Any (no size cap)" and is searched again (owner 2026-12-12).
+*/15 * * * * /usr/bin/python3 -I /docker/jellyfin/servarr/scripts/size-step.py >> /docker/jellyfin/logs/size-step.log 2>&1

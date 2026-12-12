@@ -10,12 +10,6 @@
       "service": "http://192.168.0.10:5055"
     },
     {
-      "hostname": "pihole.[[private:DOMAIN]]",
-      "originRequest": {},
-      "path": "admin",
-      "service": "http://192.168.0.10:8081"
-    },
-    {
       "hostname": "grafana.[[private:DOMAIN]]",
       "originRequest": {},
       "service": "http://192.168.0.10:3001"
@@ -61,7 +55,7 @@
       "service": "http_status:404"
     }
   ],
-  "version": 46,
+  "version": 47,
   "warp-routing": {
     "enabled": false
   }

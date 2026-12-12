@@ -4,6 +4,11 @@
     "cutoffFormatScore": 0,
     "formatItems": [
       {
+        "format": 162,
+        "name": "Over 2.5GB",
+        "score": -10000
+      },
+      {
         "format": 161,
         "name": "Over 25GB",
         "score": 0
@@ -387,6 +392,11 @@
     "cutoff": 20,
     "cutoffFormatScore": 0,
     "formatItems": [
+      {
+        "format": 162,
+        "name": "Over 2.5GB",
+        "score": 0
+      },
       {
         "format": 161,
         "name": "Over 25GB",
@@ -793,6 +803,11 @@
     "cutoffFormatScore": 0,
     "formatItems": [
       {
+        "format": 162,
+        "name": "Over 2.5GB",
+        "score": 0
+      },
+      {
         "format": 161,
         "name": "Over 25GB",
         "score": 0
@@ -1176,6 +1191,11 @@
     "cutoff": 1000,
     "cutoffFormatScore": 0,
     "formatItems": [
+      {
+        "format": 162,
+        "name": "Over 2.5GB",
+        "score": 0
+      },
       {
         "format": 161,
         "name": "Over 25GB",
@@ -1561,6 +1581,11 @@
     "cutoffFormatScore": 0,
     "formatItems": [
       {
+        "format": 162,
+        "name": "Over 2.5GB",
+        "score": 0
+      },
+      {
         "format": 65,
         "name": "3D",
         "score": -10000
@@ -1938,6 +1963,395 @@
     "minFormatScore": 0,
     "minUpgradeFormatScore": 1,
     "name": "Ultra-HD",
+    "upgradeAllowed": false
+  },
+  {
+    "cutoff": 1000,
+    "cutoffFormatScore": 0,
+    "formatItems": [
+      {
+        "format": 162,
+        "name": "Over 2.5GB",
+        "score": 0
+      },
+      {
+        "format": 161,
+        "name": "Over 25GB",
+        "score": 0
+      },
+      {
+        "format": 160,
+        "name": "4K SDR over 12GB",
+        "score": 0
+      },
+      {
+        "format": 65,
+        "name": "3D",
+        "score": -10000
+      },
+      {
+        "format": 106,
+        "name": "Extras",
+        "score": -10000
+      },
+      {
+        "format": 158,
+        "name": "Rar blocker",
+        "score": -10000
+      },
+      {
+        "format": 159,
+        "name": "Over 5GB",
+        "score": 0
+      }
+    ],
+    "id": 14,
+    "items": [
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 0,
+          "modifier": "none",
+          "name": "Unknown",
+          "resolution": 0,
+          "source": "unknown"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 24,
+          "modifier": "none",
+          "name": "WORKPRINT",
+          "resolution": 0,
+          "source": "workprint"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 25,
+          "modifier": "none",
+          "name": "CAM",
+          "resolution": 0,
+          "source": "cam"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 26,
+          "modifier": "none",
+          "name": "TELESYNC",
+          "resolution": 0,
+          "source": "telesync"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 27,
+          "modifier": "none",
+          "name": "TELECINE",
+          "resolution": 0,
+          "source": "telecine"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 29,
+          "modifier": "regional",
+          "name": "REGIONAL",
+          "resolution": 480,
+          "source": "dvd"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 28,
+          "modifier": "screener",
+          "name": "DVDSCR",
+          "resolution": 480,
+          "source": "dvd"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 1,
+          "modifier": "none",
+          "name": "SDTV",
+          "resolution": 480,
+          "source": "tv"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 2,
+          "modifier": "none",
+          "name": "DVD",
+          "resolution": 0,
+          "source": "dvd"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 23,
+          "modifier": "remux",
+          "name": "DVD-R",
+          "resolution": 480,
+          "source": "dvd"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 8,
+          "modifier": "none",
+          "name": "WEBDL-480p",
+          "resolution": 480,
+          "source": "webdl"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 12,
+          "modifier": "none",
+          "name": "WEBRip-480p",
+          "resolution": 480,
+          "source": "webrip"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 20,
+          "modifier": "none",
+          "name": "Bluray-480p",
+          "resolution": 480,
+          "source": "bluray"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 21,
+          "modifier": "none",
+          "name": "Bluray-576p",
+          "resolution": 576,
+          "source": "bluray"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 30,
+          "modifier": "remux",
+          "name": "Remux-1080p",
+          "resolution": 1080,
+          "source": "bluray"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 16,
+          "modifier": "none",
+          "name": "HDTV-2160p",
+          "resolution": 2160,
+          "source": "tv"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 18,
+          "modifier": "none",
+          "name": "WEBDL-2160p",
+          "resolution": 2160,
+          "source": "webdl"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 17,
+          "modifier": "none",
+          "name": "WEBRip-2160p",
+          "resolution": 2160,
+          "source": "webrip"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 19,
+          "modifier": "none",
+          "name": "Bluray-2160p",
+          "resolution": 2160,
+          "source": "bluray"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 31,
+          "modifier": "remux",
+          "name": "Remux-2160p",
+          "resolution": 2160,
+          "source": "bluray"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 22,
+          "modifier": "brdisk",
+          "name": "BR-DISK",
+          "resolution": 1080,
+          "source": "bluray"
+        }
+      },
+      {
+        "allowed": false,
+        "items": [],
+        "quality": {
+          "id": 10,
+          "modifier": "rawhd",
+          "name": "Raw-HD",
+          "resolution": 1080,
+          "source": "tv"
+        }
+      },
+      {
+        "allowed": true,
+        "id": 1000,
+        "items": [
+          {
+            "allowed": true,
+            "items": [],
+            "quality": {
+              "id": 4,
+              "modifier": "none",
+              "name": "HDTV-720p",
+              "resolution": 720,
+              "source": "tv"
+            }
+          },
+          {
+            "allowed": true,
+            "items": [],
+            "quality": {
+              "id": 5,
+              "modifier": "none",
+              "name": "WEBDL-720p",
+              "resolution": 720,
+              "source": "webdl"
+            }
+          },
+          {
+            "allowed": true,
+            "items": [],
+            "quality": {
+              "id": 14,
+              "modifier": "none",
+              "name": "WEBRip-720p",
+              "resolution": 720,
+              "source": "webrip"
+            }
+          },
+          {
+            "allowed": true,
+            "items": [],
+            "quality": {
+              "id": 6,
+              "modifier": "none",
+              "name": "Bluray-720p",
+              "resolution": 720,
+              "source": "bluray"
+            }
+          },
+          {
+            "allowed": true,
+            "items": [],
+            "quality": {
+              "id": 9,
+              "modifier": "none",
+              "name": "HDTV-1080p",
+              "resolution": 1080,
+              "source": "tv"
+            }
+          },
+          {
+            "allowed": true,
+            "items": [],
+            "quality": {
+              "id": 3,
+              "modifier": "none",
+              "name": "WEBDL-1080p",
+              "resolution": 1080,
+              "source": "webdl"
+            }
+          },
+          {
+            "allowed": true,
+            "items": [],
+            "quality": {
+              "id": 15,
+              "modifier": "none",
+              "name": "WEBRip-1080p",
+              "resolution": 1080,
+              "source": "webrip"
+            }
+          },
+          {
+            "allowed": true,
+            "items": [],
+            "quality": {
+              "id": 7,
+              "modifier": "none",
+              "name": "Bluray-1080p",
+              "resolution": 1080,
+              "source": "bluray"
+            }
+          }
+        ],
+        "name": "720p/1080p"
+      }
+    ],
+    "language": {
+      "id": -2,
+      "name": "Original"
+    },
+    "minFormatScore": 0,
+    "minUpgradeFormatScore": 1,
+    "name": "Any (no size cap)",
     "upgradeAllowed": false
   }
 ]

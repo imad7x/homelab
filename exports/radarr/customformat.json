@@ -289,5 +289,46 @@
         "required": true
       }
     ]
+  },
+  {
+    "id": 162,
+    "includeCustomFormatWhenRenaming": false,
+    "name": "Over 2.5GB",
+    "specifications": [
+      {
+        "fields": [
+          {
+            "advanced": false,
+            "helpText": "Release must be greater than this size",
+            "isFloat": true,
+            "label": "Minimum Size",
+            "name": "min",
+            "order": 0,
+            "privacy": "normal",
+            "type": "number",
+            "unit": "GB",
+            "value": 2.5
+          },
+          {
+            "advanced": false,
+            "helpText": "Release must be less than or equal to this size",
+            "isFloat": true,
+            "label": "Maximum Size",
+            "name": "max",
+            "order": 1,
+            "privacy": "normal",
+            "type": "number",
+            "unit": "GB",
+            "value": 100000
+          }
+        ],
+        "implementation": "SizeSpecification",
+        "implementationName": "Size",
+        "infoLink": "https://wiki.servarr.com/radarr/settings#custom-formats-2",
+        "name": "Size 2.5GB+",
+        "negate": false,
+        "required": true
+      }
+    ]
   }
 ]

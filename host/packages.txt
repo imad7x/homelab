@@ -34,8 +34,10 @@ net-tools
 nethogs
 network-manager
 nodejs
+python3-pytest
 samba
 shim-signed
+smartmontools
 socat
 speedtest-cli
 ssh
