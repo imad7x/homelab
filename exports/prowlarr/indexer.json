@@ -4067,6 +4067,11 @@
           "subCategories": []
         },
         {
+          "id": 150651,
+          "name": "Movies CAM/TS",
+          "subCategories": []
+        },
+        {
           "id": 126839,
           "name": "Movies DVD",
           "subCategories": []
@@ -12689,6 +12694,11 @@
           "subCategories": []
         },
         {
+          "id": 158058,
+          "name": "Anime One Piece",
+          "subCategories": []
+        },
+        {
           "id": 4000,
           "name": "PC",
           "subCategories": [
@@ -12746,6 +12756,11 @@
             {
               "id": 3020,
               "name": "Audio/Video",
+              "subCategories": []
+            },
+            {
+              "id": 3050,
+              "name": "Audio/Other",
               "subCategories": []
             }
           ]
@@ -12864,7 +12879,18 @@
         {
           "id": 2000,
           "name": "Movies",
-          "subCategories": []
+          "subCategories": [
+            {
+              "id": 2060,
+              "name": "Movies/3D",
+              "subCategories": []
+            },
+            {
+              "id": 2020,
+              "name": "Movies/Other",
+              "subCategories": []
+            }
+          ]
         },
         {
           "id": 100467,
@@ -12872,8 +12898,23 @@
           "subCategories": []
         },
         {
+          "id": 128776,
+          "name": "Movies 3D Movies",
+          "subCategories": []
+        },
+        {
           "id": 135672,
           "name": "Movies Action",
+          "subCategories": []
+        },
+        {
+          "id": 133051,
+          "name": "Movies Adventure",
+          "subCategories": []
+        },
+        {
+          "id": 120233,
+          "name": "Movies Animation",
           "subCategories": []
         },
         {
@@ -12902,8 +12943,18 @@
           "subCategories": []
         },
         {
+          "id": 150328,
+          "name": "Movies Drama",
+          "subCategories": []
+        },
+        {
           "id": 122149,
           "name": "Movies Dubbed Movies",
+          "subCategories": []
+        },
+        {
+          "id": 163528,
+          "name": "Movies Fantasy",
           "subCategories": []
         },
         {
@@ -12914,6 +12965,11 @@
         {
           "id": 124884,
           "name": "Movies Horror",
+          "subCategories": []
+        },
+        {
+          "id": 145985,
+          "name": "Movies Other",
           "subCategories": []
         },
         {
@@ -12962,7 +13018,7 @@
           "subCategories": []
         },
         {
-          "id": 116228,
+          "id": 103908,
           "name": "Music Mp3",
           "subCategories": []
         },
@@ -12974,6 +13030,11 @@
         {
           "id": 145681,
           "name": "Music Rap",
+          "subCategories": []
+        },
+        {
+          "id": 137445,
+          "name": "Music Soundtracks",
           "subCategories": []
         },
         {
@@ -13959,8 +14020,8 @@
       "https://www.darkfox8.cc/",
       "https://www.vidlox.mom/",
       "https://www.wikibox.mom/",
-      "https://www.sharkibox.ws/",
-      "https://www.worldivx.ws/",
+      "https://www.sharkibox.mom/",
+      "https://www.worldivx.mom/",
       "https://www.workino.mom/",
       "https://www.oxtorrent8.cc/",
       "https://www.torrent911.mom/"
@@ -13980,10 +14041,6 @@
       "https://www.torrent-p2p.cc/",
       "https://www.rantop.xyz/",
       "https://www.torrent-site.cc/",
-      "https://www.darkflix.cc/",
-      "https://darkfox5.cc/",
-      "https://darkfox.my/",
-      "https://darkfox.ws/",
       "https://ww1.fit/darkfox/",
       "https://darkfox.store/",
       "https://www-darkfox.officiel.cc/",
@@ -13999,9 +14056,6 @@
       "https://ww3-darkfox.officiel.cc/",
       "https://ww4-darkfox.officiel.cc/",
       "https://www.darkfox.ws/",
-      "https://vidlox.pw/",
-      "https://vidlox5.cc/",
-      "https://vidlox.my/",
       "https://vidlox.ws/",
       "https://ww1.fit/vidlox/",
       "https://vidlox.store/",
@@ -14017,9 +14071,6 @@
       "https://ww3-vidlox.officiel.cc/",
       "https://ww4-vidlox.officiel.cc/",
       "https://www.vidlox.ws/",
-      "https://wikibox3.cc/",
-      "https://wikibox5.cc/",
-      "https://wikibox.my/",
       "https://wikibox.ws/",
       "https://ww1.fit/wikibox/",
       "https://wikibox.store/",
@@ -14035,8 +14086,6 @@
       "https://ww3-wikibox.officiel.cc/",
       "https://ww4-wikibox.officiel.cc/",
       "https://www.wikibox.ws/",
-      "https://sharkibox.pw/",
-      "https://sharkibox.ws/",
       "https://ww1.fit/sharkibox/",
       "https://sharkibox.store/",
       "https://www-sharkibox.officiel.cc/",
@@ -14050,7 +14099,8 @@
       "https://ww2-sharkibox.officiel.cc/",
       "https://ww3-sharkibox.officiel.cc/",
       "https://ww4-sharkibox.officiel.cc/",
-      "https://worldivx.pw/",
+      "https://sharkibox.officiel.cc/",
+      "https://www.sharkibox.ws/",
       "https://worldivx.ws/",
       "https://ww1.fit/worldivx/",
       "https://worldivx.store/",
@@ -14065,7 +14115,7 @@
       "https://ww2-worldivx.officiel.cc/",
       "https://ww3-worldivx.officiel.cc/",
       "https://ww4-worldivx.officiel.cc/",
-      "https://workino.pw/",
+      "https://www.worldivx.ws/",
       "https://workino.ws/",
       "https://ww1.fit/workino/",
       "https://workino.store/",
@@ -14081,9 +14131,6 @@
       "https://ww3-workino.officiel.cc/",
       "https://ww4-workino.officiel.cc/",
       "https://www.workino.ws/",
-      "https://oxtorrent5.ws/",
-      "https://oxtorrent.win/",
-      "https://oxtorrent.lat/",
       "https://oxtorrent.ml/",
       "https://ww1.fit/oxtorrent/",
       "https://oxtorrent.store/",
@@ -14099,8 +14146,6 @@
       "https://ww3-oxtorrent.officiel.cc/",
       "https://ww4-oxtorrent.officiel.cc/",
       "https://www.oxtorrent.ws/",
-      "https://torrent911.win/",
-      "https://torrent911.lat/",
       "https://ww1.fit/torrent911/",
       "https://torrent911.store/",
       "https://www-torrent911.officiel.cc/",
