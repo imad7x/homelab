@@ -40,3 +40,4 @@
 13 1 2 * * XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail disk1-check -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /usr/bin/python3 -I /docker/monitoring/disk-check.py disk1 /mnt/disk1 >> $HOME/.local/state/disk-check/disk1.log 2>&1  # owner 12-12: monthly read of every disk1 file (night review H3)
 # 7xjobs t447 (2026-12-12): carry crawl orders to the Oracle VMs and results back (memory jobs-remote-crawl)
 * * * * * /usr/bin/flock -n /docker/jobs/logs/.remote-crawl.lock /docker/lab-ai/cronfail remote-crawl -- nice -n 10 /usr/bin/python3 -I /docker/jobs/tools/remote-crawl/ship.py >> /docker/jobs/logs/remote-crawl.log 2>&1
+19 7 1 * * /docker/lab-ai/cronfail data-repo -- /docker/jobs/tools/data-repo.sh >> /docker/jobs/logs/data-repo.log 2>&1
