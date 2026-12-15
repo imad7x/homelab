@@ -6,11 +6,11 @@
 writes /docker/monitoring/grafana/provisioning/dashboards/cloud-vms.json (Grafana picks it up within 10 s).
 
 Data: VictoriaMetrics scrapes node-exporter on each VM's Tailscale IP (victoriametrics/scrape.yml):
-  job cloud-oracle  oci-amd1, oci-amd2   every 60 s   CPU, memory, disk, network, load, boot time
+  job cloud-oracle  oci-amd1, oci-amd2, oci-arm (A1 2 OCPU / 12 GB, 16 Dec)   every 60 s   CPU, memory, disk, network, load, boot time
   job cloud-gcp     gcp-micro            every 5 min  CPU, memory, disk only (Google free egress is 1 GB/month;
                                                       owner cap 100 MB for this, measured ~31 MB/month)
 Oracle reclaims an idle Always Free VM when, over 7 days, CPU p95 and network both stay under 20% (memory too,
-A1 only). E2.1.Micro network is 480 Mbit/s, so 20% = 96 Mbit/s.
+A1 only). E2.1.Micro network is 480 Mbit/s, so 20% = 96 Mbit/s; A1 gets 1 Gbit/s per OCPU, so oci-arm = 2 Gbit/s.
 CPU uses MetricsQL rate() with no window: VictoriaMetrics sets it to max(step, scrape interval), so the
 5-minute Google series still draws at short steps.
 Alerts already cover these hosts through the generic rules (ScrapeTargetDown, RootDiskLow, MemoryLow, SwapHigh).
@@ -32,8 +32,12 @@ DISK = (f'100 * (1 - node_filesystem_avail_bytes{{mountpoint="/",{SEL}}} '
         f'/ node_filesystem_size_bytes{{mountpoint="/",{SEL}}})')
 P95 = (f'quantile_over_time(0.95, (100 * (1 - avg by (instance) '
        f'(rate(node_cpu_seconds_total{{mode="idle",{ORA}}}[5m]))))[7d:5m])')
-NET95 = (f'quantile_over_time(0.95, (100 * max by (instance) (8 * (rate(node_network_transmit_bytes_total{{{NIC},{ORA}}}[5m]) '
-         f'+ rate(node_network_receive_bytes_total{{{NIC},{ORA}}}[5m]))) / 480e6)[7d:5m])')
+NETBITS = (f'max by (instance) (8 * (rate(node_network_transmit_bytes_total{{{NIC},{ORA}}}[5m]) '
+           f'+ rate(node_network_receive_bytes_total{{{NIC},{ORA}}}[5m])))')
+# Share of each shape's line rate: E2.1.Micro 480 Mbit/s, A1 2 OCPU 2 Gbit/s.
+NET95 = (f'quantile_over_time(0.95, (100 * ({NETBITS} / 480e6 and on(instance) node_boot_time_seconds{{instance=~"oci-amd.*"}} '
+         f'or {NETBITS} / 2e9 and on(instance) node_boot_time_seconds{{instance="oci-arm"}}))[7d:5m])')
+MEM95 = f'quantile_over_time(0.95, (100 * (1 - node_memory_MemAvailable_bytes{{instance="oci-arm"}} / node_memory_MemTotal_bytes{{instance="oci-arm"}}))[7d:5m])'
 
 _ids = iter(range(1, 1000))
 panels = []
@@ -100,22 +104,29 @@ place(stat("CPU busy", CPU.replace("}))", "}[15m]))"), "percent",
            "Average over the last 15 minutes."), 6, 6, 5)
 place(stat("Memory used", MEM, "percent",
            [{"color": GOOD, "value": None}, {"color": WARN, "value": 80}, {"color": BAD, "value": 93}],
-           "1 - MemAvailable / MemTotal. Each VM has about 1 GB."), 12, 6, 5)
+           "1 - MemAvailable / MemTotal. The micros and gcp-micro have about 1 GB, oci-arm 12 GB."), 12, 6, 5)
 place(stat("Disk used (/)", DISK, "percent",
            [{"color": GOOD, "value": None}, {"color": WARN, "value": 80}, {"color": BAD, "value": 90}],
-           "Root filesystem. Oracle 48 GB each, Google 30 GB."), 18, 6, 5)
+           "Root filesystem. Oracle micros 48 GB each, oci-arm 96 GB, Google 30 GB."), 18, 6, 5)
 y += 5
 place(stat("Up for", f'time() - node_boot_time_seconds{{{ORA}}}', "s", [{"color": "blue", "value": None}],
-           "Time since the last boot (Oracle only; the Google VM sends no boot time to save traffic)."), 0, 8, 4)
+           "Time since the last boot (Oracle only; the Google VM sends no boot time to save traffic)."), 0, 6, 4)
 place(stat("Oracle reclaim check: CPU p95, 7 days", P95, "percent",
            [{"color": WARN, "value": None}, {"color": GOOD, "value": 20}],
            "Oracle reclaims an idle Always Free VM if, over 7 days, CPU p95 AND network p95 both stay under 20%. "
-           "Orange = under 20% (at risk if network is also under). Covers only the days since 2026-12-12.",
-           decimals=1), 8, 8, 4)
+           "Orange = under 20% (at risk if network is also under). Covers only the days since 2026-12-12 "
+           "(oci-arm since 2026-12-16).",
+           decimals=1), 6, 6, 4)
 place(stat("Oracle reclaim check: network p95, 7 days", NET95, "percent",
            [{"color": WARN, "value": None}, {"color": GOOD, "value": 20}],
-           "In + out on the main NIC as a share of the E2.1.Micro's 480 Mbit/s. Orange = under 20%.",
-           decimals=2), 16, 8, 4)
+           "In + out on the main NIC as a share of the line rate: 480 Mbit/s for the E2.1.Micros, 2 Gbit/s for "
+           "oci-arm (A1, 2 OCPU). Orange = under 20%.",
+           decimals=2), 12, 6, 4)
+place(stat("Oracle reclaim check: memory p95, 7 days (A1)", MEM95, "percent",
+           [{"color": WARN, "value": None}, {"color": GOOD, "value": 20}],
+           "A1 VMs count as idle only if memory p95 is also under 20% (with CPU and network). oci-arm only. "
+           "Orange = under 20%.",
+           decimals=1), 18, 6, 4)
 y += 4
 
 row("History")
@@ -130,8 +141,8 @@ place(series("Disk used (/)", [target(DISK)], "percent", "", maxv=100), 0, 8, 8)
 place(series("Oracle network", [
     target(f'8 * rate(node_network_transmit_bytes_total{{{NIC},{ORA}}}[$__rate_interval])', "{{instance}} out"),
     target(f'8 * rate(node_network_receive_bytes_total{{{NIC},{ORA}}}[$__rate_interval])', "{{instance}} in"),
-], "bps", "Main NIC, bits per second. oci-amd1 carries the Jellyfin door and exit node."), 8, 8, 8)
-place(series("Load (1 min)", [target(f'node_load1{{{ORA}}}')], "short", "Oracle only. 2 vCPUs each."), 16, 8, 8)
+], "bps", "Main NIC, bits per second. oci-arm carries the Jellyfin door (from 16 Dec), oci-amd1 the exit node."), 8, 8, 8)
+place(series("Load (1 min)", [target(f'node_load1{{{ORA}}}')], "short", "Oracle only. 2 vCPUs each (oci-arm: 2 OCPU = 2 cores)."), 16, 8, 8)
 y += 8
 
 dash = {"uid": "cloud-vms", "title": "Cloud VMs", "tags": ["homelab", "cloud"], "timezone": "browser",

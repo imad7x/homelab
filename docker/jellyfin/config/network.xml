@@ -22,6 +22,7 @@
   <KnownProxies>
     <string>172.18.0.1</string>
     <string>100.100.74.92</string>
+    <string>100.96.39.118</string>
   </KnownProxies>
   <IgnoreVirtualInterfaces>true</IgnoreVirtualInterfaces>
   <VirtualInterfaceNames>
