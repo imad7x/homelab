@@ -99,10 +99,10 @@
         },
         "query": {
           "qryType": 1,
-          "query": "label_values(container_memory_working_set_bytes{name=~\".+\"}, name)",
+          "query": "label_values(container_memory_working_set_bytes{job=\"cadvisor\", name=~\".+\"}, name)",
           "refId": "PrometheusVariableQueryEditor-VariableQuery"
         },
-        "definition": "label_values(container_memory_working_set_bytes{name=~\".+\"}, name)",
+        "definition": "label_values(container_memory_working_set_bytes{job=\"cadvisor\", name=~\".+\"}, name)",
         "refresh": 2,
         "sort": 1,
         "multi": true,
@@ -648,7 +648,7 @@
             "type": "prometheus",
             "uid": "PBFA97CFB590B2093"
           },
-          "expr": "count(count by (name) (container_memory_working_set_bytes{name=~\".+\"}))",
+          "expr": "count(count by (name) (container_memory_working_set_bytes{job=\"cadvisor\", name=~\".+\"}))",
           "refId": "A",
           "legendFormat": "__auto",
           "range": false,
@@ -2946,7 +2946,7 @@
             "type": "prometheus",
             "uid": "PBFA97CFB590B2093"
           },
-          "expr": "sum by (name) (rate(container_cpu_usage_seconds_total{name=~\"$container\"}[$__rate_interval])) * 100",
+          "expr": "sum by (name) (rate(container_cpu_usage_seconds_total{job=\"cadvisor\", name=~\"$container\"}[$__rate_interval])) * 100",
           "refId": "A",
           "legendFormat": "{{name}}",
           "range": true,
@@ -3045,7 +3045,7 @@
             "type": "prometheus",
             "uid": "PBFA97CFB590B2093"
           },
-          "expr": "sum by (name) (container_memory_working_set_bytes{name=~\"$container\"})",
+          "expr": "sum by (name) (container_memory_working_set_bytes{job=\"cadvisor\", name=~\"$container\"})",
           "refId": "A",
           "legendFormat": "{{name}}",
           "range": true,
