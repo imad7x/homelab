@@ -1,22 +1,6 @@
 services:
-  navidrome:
-    image: deluan/navidrome:0.64.1  # pinned (fleet audit 2026-12-11): run  pre-update navidrome  before changing this tag
-    container_name: navidrome
-    ports:
-      - "4533:4533"
-    environment:
-      ND_SCANSCHEDULE: "15m"
-      ND_LOGLEVEL: "info"
-      TZ: "Asia/Kolkata"
-      # Transcoding: Symfonium asks for Opus/MP3 per network; these let the web UI edit presets
-      ND_ENABLETRANSCODINGCONFIG: "true"
-      ND_TRANSCODINGCACHESIZE: "1GB"
-    volumes:
-      - ./navidrome-data:/data
-      - /data/music:/music:ro
-    cpus: 2
-    mem_limit: 1g
-    restart: unless-stopped
+  # Navidrome moved to oci-arm 16 Dec 2026 (card t594): oci-arm:/docker/navidrome, source oci-arm/compose.yaml here;
+  # music mirrored by music-sync.sh (cron). Symfonium -> http://100.96.39.118:4533 over Tailscale.
 
   slskd:
     image: slskd/slskd:latest

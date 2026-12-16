@@ -14,6 +14,10 @@
       icon: mdi-note-text-outline
       href: https://memos.lan.[[private:DOMAIN]]
       description: Notes and checklists
+  - Notes:
+      icon: mdi-lightbulb-outline
+      href: https://keep.lan.[[private:DOMAIN]]
+      description: Keep-style cards, same notes as Capynib
   - Vaultwarden:
       icon: mdi-shield-key-outline
       href: https://vault.lan.[[private:DOMAIN]]
@@ -54,14 +58,14 @@
 - 7xjobs:
   - 7xjobs:
       icon: mdi-briefcase-search-outline
-      href: http://192.168.0.10:8095
-      description: Job Search (public site)
-      siteMonitor: http://192.168.0.10:8095
+      href: https://7xjobs.com
+      description: Job Search (public site, oci-arm)
+      siteMonitor: https://7xjobs.com/.well-known/assetlinks.json
   - 7xResume:
       icon: mdi-file-account
-      href: http://192.168.0.10:8095/resume/build/
-      description: Resume Builder (public)
-      siteMonitor: http://192.168.0.10:8095/resume/build/api/ping
+      href: https://7xjobs.com/resume/build/
+      description: Resume Builder (public, oci-arm)
+      siteMonitor: https://7xjobs.com/resume/build/api/ping
   - 7xjobs Visitors:
       icon: mdi-account-eye-outline
       href: http://192.168.0.10:8097
@@ -74,9 +78,9 @@
 - Website:
   - Landing Page:
       icon: mdi-web
-      href: http://192.168.0.10:3000
-      description: Public Start Page
-      siteMonitor: http://192.168.0.10:3000
+      href: https://[[private:DOMAIN]]
+      description: Public Start Page (oci-arm)
+      siteMonitor: https://[[private:DOMAIN]]/robots.txt
   - Visitors:
       icon: mdi-account-eye-outline
       href: http://192.168.0.10:3011
@@ -105,12 +109,12 @@
       siteMonitor: http://192.168.0.10:8089/api/ping
   - Navidrome:
       icon: navidrome.png
-      href: http://192.168.0.10:4533
+      href: https://music.[[private:DOMAIN]]
       description: Music Server
-      siteMonitor: http://192.168.0.10:4533
+      siteMonitor: http://100.96.39.118:4533
       widget:
         type: navidrome
-        url: http://192.168.0.10:4533
+        url: http://100.96.39.118:4533
         user: imad7x
         salt: {{HOMEPAGE_VAR_NAVIDROME_SALT}}
         token: {{HOMEPAGE_VAR_NAVIDROME_TOKEN}}

@@ -4,13 +4,13 @@
 45 * * * * /docker/lab-ai/cronfail jellyfin-franchises -- /docker/jellyfin/servarr/scripts/jellyfin-franchises.sh >> /docker/jellyfin/logs/franchises.log 2>&1
 */5 * * * * /docker/lab-ai/cronfail later -- /docker/lab-ai/later --run-due >> /docker/lab-ai/state/later.log 2>&1
 40 3 * * * /docker/lab-ai/cronfail health-backup -- /docker/health/backup.sh >> /docker/health/ai/state/backup.log 2>&1
-*/10 * * * * /docker/lab-ai/cronfail sky-notify -- /usr/bin/python3 /docker/landing/sky/skyctl.py notify >/dev/null 2>&1
+*/10 * * * * /docker/lab-ai/cronfail sky-notify -- ssh -o BatchMode=yes oci-arm sudo setpriv --reuid=1000 --regid=10101 --clear-groups env NOTIFY_URL=http://[[private:TAILSCALE_IP_SERVER]]:8093 NOTIFY_FILE=/docker/core7x/state/visitors-notify.env python3 /docker/landing/sky/skyctl.py notify >/dev/null 2>&1
 45 5 * * 1 /docker/lab-ai/cronfail site-review -- /usr/bin/python3 /docker/landing/tools/site-review.py >> /docker/landing/logs/site-review.log 2>&1
 17 3 * * 0 XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail cleanup -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/lab-ai/cleanup --notify >> /docker/lab-ai/state/cleanup/cron.log 2>&1
 47 3 * * * XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail cleanup-trash -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/lab-ai/cleanup --apply --trash-only >> /docker/lab-ai/state/cleanup/cron.log 2>&1
 37 1 * * 0 /docker/lab-ai/cronfail find-hiring-pages -- /usr/bin/python3 /docker/jobs/ai/find-hiring-pages.py >> /data/jobs/discovery/log/weekly.log 2>&1
-5 4 * * * nice -n 19 ionice -c3 /docker/lab-ai/cronfail jobs-backup -- /docker/jobs/backup.sh >> /docker/jobs/logs/backup.log 2>&1
-*/2 * * * * /usr/bin/flock -n /docker/jobs/logs/.edge-guard.lock /docker/lab-ai/cronfail edge-guard -- /usr/bin/python3 -I /docker/jobs/cloudflare/edge-guard.py sync --apply >> /docker/jobs/logs/edge-guard.log 2>&1
+5 4 * * * nice -n 19 ionice -c3 /docker/lab-ai/cronfail jobs-backup -- env DOCKER_HOST=ssh://oci-arm /docker/jobs/backup.sh >> /docker/jobs/logs/backup.log 2>&1
+*/2 * * * * /usr/bin/flock -n /docker/jobs/logs/.edge-guard.lock /docker/lab-ai/cronfail edge-guard -- env DOCKER_HOST=ssh://oci-arm /usr/bin/python3 -I /docker/jobs/cloudflare/edge-guard.py sync --apply >> /docker/jobs/logs/edge-guard.log 2>&1
 43 2 * * * /usr/bin/flock -n /docker/jobs/logs/ai/.lock /docker/lab-ai/cronfail find-companies -- /usr/bin/python3 /docker/jobs/ai/find-companies.py run --limit 12 >> /docker/jobs/logs/ai/cron.log 2>&1
 */10 * * * * /docker/lab-ai/cronfail ondemand-check -- /usr/bin/python3 -I /docker/lab-ai/ondemand check >> /docker/lab-ai/state/ondemand.log 2>&1
 23 11 * * * /docker/lab-ai/cronfail model-watch -- /usr/bin/python3 -I /docker/lab-ai/model-watch >> /docker/lab-ai/state/model-watch.log 2>&1
@@ -34,10 +34,11 @@
 # t346 (owner 12-11): Jellyfin box watchdog (rejoin jellyfin-fw's network after a restart; hourly box proof) + new-device sign-in mails
 */5 * * * * /docker/lab-ai/cronfail jellyfin-box -- /docker/jellyfin/fw/watch.sh >> /docker/jellyfin/logs/jellyfin-box.log 2>&1
 */5 * * * * /docker/lab-ai/cronfail jellyfin-alerts -- /usr/bin/python3 -I /docker/jellyfin/alerts/new-devices.py >> /docker/jellyfin/logs/signin-alerts.log 2>&1
-41 5 * * * /docker/landing/tools/prune-logs.sh  # privacy: raw visit logs kept 90 days (website, 2026-12-12)
-3-59/10 * * * * /usr/bin/flock -n /docker/jobs/logs/.canary-guard.lock /docker/lab-ai/cronfail canary-guard -- /usr/bin/python3 -I /docker/jobs/tools/canary-guard.py --hub http://100.113.137.64:7467 >> /docker/jobs/logs/canary-guard.log 2>&1
+41 5 * * * ssh -o BatchMode=yes oci-arm sudo /docker/landing/tools/prune-logs.sh  # privacy: raw visit logs kept 90 days (website, 2026-12-12; on oci-arm since the site move 16 Dec)
+3-59/10 * * * * /usr/bin/flock -n /docker/jobs/logs/.canary-guard.lock /docker/lab-ai/cronfail canary-guard -- env DOCKER_HOST=ssh://oci-arm /usr/bin/python3 -I /docker/jobs/tools/canary-guard.py --hub http://100.113.137.64:7467 >> /docker/jobs/logs/canary-guard.log 2>&1
 */15 * * * * /docker/lab-ai/cronfail size-step -- /usr/bin/python3 -I /docker/jellyfin/servarr/scripts/size-step.py >> /docker/jellyfin/logs/size-step.log 2>&1  # Any: no grab in 1h -> no size cap (owner 2026-12-12)
 13 1 2 * * XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail disk1-check -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /usr/bin/python3 -I /docker/monitoring/disk-check.py disk1 /mnt/disk1 >> $HOME/.local/state/disk-check/disk1.log 2>&1  # owner 12-12: monthly read of every disk1 file (night review H3)
-# 7xjobs t447 (2026-12-12): carry crawl orders to the Oracle VMs and results back (memory jobs-remote-crawl)
-* * * * * /usr/bin/flock -n /docker/jobs/logs/.remote-crawl.lock /docker/lab-ai/cronfail remote-crawl -- nice -n 10 /usr/bin/python3 -I /docker/jobs/tools/remote-crawl/ship.py >> /docker/jobs/logs/remote-crawl.log 2>&1
 19 7 1 * * /docker/lab-ai/cronfail data-repo -- /docker/jobs/tools/data-repo.sh >> /docker/jobs/logs/data-repo.log 2>&1
+*/10 * * * * /docker/lab-ai/cronfail music-sync -- /docker/jellyfin/music/music-sync.sh >> /docker/jellyfin/logs/music-sync.log 2>&1  # t594 lab music -> Navidrome on oci-arm
+10 3 * * * /docker/lab-ai/cronfail music-sync-db -- /docker/jellyfin/music/music-sync.sh --db >> /docker/jellyfin/logs/music-sync.log 2>&1  # t594 Navidrome DB -> apps-backup
+*/5 * * * * /docker/lab-ai/cronfail music-home-ip -- /docker/jellyfin/music/oci-arm/music-home-ip.sh >> /docker/jellyfin/logs/music-sync.log 2>&1  # t594 home CGNAT IP -> music.[[private:DOMAIN]] allowlist

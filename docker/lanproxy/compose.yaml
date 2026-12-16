@@ -34,6 +34,8 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./data:/data
       - ./config:/config
+      # Notes, Keep view: static page for Memos (keep.lan.[[private:DOMAIN]]), code in /docker/memos/keep
+      - /docker/memos/keep:/srv/keep:ro
     networks:
       - lanproxy
     read_only: true

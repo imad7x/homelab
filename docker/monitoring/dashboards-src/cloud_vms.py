@@ -145,6 +145,17 @@ place(series("Oracle network", [
 place(series("Load (1 min)", [target(f'node_load1{{{ORA}}}')], "short", "Oracle only. 2 vCPUs each (oci-arm: 2 OCPU = 2 cores)."), 16, 8, 8)
 y += 8
 
+# The public sites (7xjobs.com, 7xResume, [[private:DOMAIN]]) and their databases run on oci-arm since 16 Dec 2026, with no
+# CPU or memory caps (owner); cAdvisor there is scraped as job cadvisor-oci-arm (the lab's My Lab panels use job cadvisor).
+ARMC = 'job="cadvisor-oci-arm", name=~".+"'
+row("oci-arm containers (the public sites)")
+place(series("CPU per container", [target(f'sum by (name) (rate(container_cpu_usage_seconds_total{{{ARMC}}}[$__rate_interval])) * 100', "{{name}}")],
+             "percent", "100% = one core; oci-arm has 2. The Jellyfin door (host nginx) is not a container: see CPU busy.",
+             stack=True), 0, 12, 9)
+place(series("Memory per container", [target(f'sum by (name) (container_memory_working_set_bytes{{{ARMC}}})', "{{name}}")],
+             "bytes", "Working set. oci-arm has 12 GB; no container has a cap.", stack=True), 12, 12, 9)
+y += 9
+
 dash = {"uid": "cloud-vms", "title": "Cloud VMs", "tags": ["homelab", "cloud"], "timezone": "browser",
         "schemaVersion": 41, "refresh": "5m", "time": {"from": "now-24h", "to": "now"},
         "editable": True, "graphTooltip": 1, "panels": panels, "templating": {"list": []}, "annotations": {"list": []}}
