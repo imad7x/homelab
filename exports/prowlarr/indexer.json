@@ -2613,6 +2613,11 @@
           "subCategories": []
         },
         {
+          "id": 164914,
+          "name": "CAM/TS",
+          "subCategories": []
+        },
+        {
           "id": 7000,
           "name": "Books",
           "subCategories": [
@@ -12126,10 +12131,21 @@
       },
       {
         "advanced": false,
+        "helpLink": "https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers",
+        "isFloat": false,
+        "label": "FlareSolverr Info",
+        "name": "info_flaresolverr",
+        "order": 0,
+        "privacy": "normal",
+        "type": "info",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      },
+      {
+        "advanced": false,
         "isFloat": false,
         "label": "Primary Download link",
         "name": "primarydownloadlink",
-        "order": 0,
+        "order": 1,
         "privacy": "normal",
         "selectOptions": [
           {
@@ -12151,7 +12167,7 @@
         "isFloat": false,
         "label": "Fallback Download link",
         "name": "fallbackdownloadlink",
-        "order": 1,
+        "order": 2,
         "privacy": "normal",
         "selectOptions": [
           {
@@ -12173,7 +12189,7 @@
         "isFloat": false,
         "label": "About the Download links",
         "name": "info_download",
-        "order": 2,
+        "order": 3,
         "privacy": "normal",
         "type": "info",
         "value": "As the .torrent download links on this site are known to fail from time to time, you can optionally set as a fallback an automatic alternate link."
@@ -12183,9 +12199,7 @@
     "implementation": "Cardigann",
     "implementationName": "Cardigann",
     "indexerUrls": [
-      "https://www.torrentdownloads.pro/",
-      "https://torrentdownloads.ninjaproxy1.com/",
-      "https://torrentdownloads.proxyninja.org/"
+      "https://www.torrentdownloads.pro/"
     ],
     "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#torrentdownloads",
     "language": "en-US",
@@ -12196,7 +12210,9 @@
       "https://torrentdownloads.nocensor.cloud/",
       "https://torrentdownloads.unblockit.download/",
       "https://torrentdownloads.unblockninja.com/",
-      "https://torrentdownloads.proxyninja.net/"
+      "https://torrentdownloads.proxyninja.net/",
+      "https://torrentdownloads.ninjaproxy1.com/",
+      "https://torrentdownloads.proxyninja.org/"
     ],
     "name": "Torrent Downloads",
     "priority": 25,
