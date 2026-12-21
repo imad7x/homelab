@@ -4746,15 +4746,12 @@
     "implementation": "Cardigann",
     "implementationName": "Cardigann",
     "indexerUrls": [
-      "https://kickass.ws/",
+      "https://kickasst.net/",
       "https://kickasstorrents.bz/",
       "https://kkickass.com/",
       "https://kkat.net/",
-      "https://kick4ss.com/",
-      "https://kickasst.net/",
       "https://kickasstorrents.id/",
-      "https://thekat.cc/",
-      "https://kattracker.com/"
+      "https://thekat.cc/"
     ],
     "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#kickasstorrents-ws",
     "language": "en-US",
@@ -4770,7 +4767,12 @@
       "https://kickasstorrents.unblockninja.com/",
       "https://kickass-kat.com/",
       "https://kickass.sh/",
-      "https://kickasshydra.dev/"
+      "https://kattracker.com/",
+      "https://kickasshydra.dev/",
+      "https://kickasskat.org/",
+      "https://thekat.app/",
+      "https://kickass.ws/",
+      "https://kick4ss.com/"
     ],
     "name": "kickasstorrents.ws",
     "priority": 25,
