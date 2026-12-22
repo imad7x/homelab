@@ -158,7 +158,6 @@
       icon: slskd.png
       href: http://192.168.0.10:5030
       description: P2P Music · on demand
-      siteMonitor: http://192.168.0.10:5030
 - Monitoring:
   - Lab Atlas:
       icon: mdi-map-outline

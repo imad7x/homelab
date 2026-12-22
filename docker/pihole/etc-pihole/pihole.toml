@@ -1,7 +1,7 @@
-# Pi-hole configuration file (v6.8)
+# Pi-hole configuration file (v6.9.1)
 # Encoding: UTF-8
 # This file is managed by pihole-FTL
-# Last updated on 2026-12-11 09:06:13 IST
+# Last updated on 2026-12-22 21:05:20 IST
 
 [dns]
   # Upstream DNS Servers to be used by Pi-hole. If this is not set, Pi-hole will not
@@ -366,6 +366,10 @@
 
   [dns.blocking]
     # Should FTL block queries?
+    #
+    # A temporary status set with a timer is kept in memory only and ends when FTL
+    # restarts. If the requested mode is the one this setting already holds, the setting
+    # is changed to the opposite mode, which applies once the timer has elapsed.
     #
     # Allowed values are:
     #     true or false
@@ -880,7 +884,8 @@
   # IP address. If this value is not set (empty string), all accesses are allowed.
   # Otherwise, the default setting is to deny all accesses. On each request the full
   # list is traversed, and the last (!) match wins. IPv6 addresses may be specified in
-  # CIDR-form [a:b::c]/64.
+  # CIDR-form [a:b::c]/64. IPv4 clients are matched as IPv4 also on a dual-stack port
+  # ("+80"), and [::ffff:a.b.c.d] is the same entry as a.b.c.d.
   #
   # Example 1: "+127.0.0.1,+[::1]" ---> deny all access, except from 127.0.0.1 and ::1
   #
@@ -1486,7 +1491,8 @@
   # By default, FTL reports warnings coming from the embedded dnsmasq DNS server to the
   # FTL log file. These warnings can be useful to identify misconfigurations or problems
   # with the DNS server. However, some warnings may be harmless and can be ignored in
-  # certain setups. Enabling this setting will hide all dnsmasq warnings.
+  # certain setups. Enabling this setting hides them in the FTL log file, the dnsmasq
+  # log is left untouched.
   #
   # Allowed values are:
   #     true or false
@@ -1498,8 +1504,8 @@
   # closed by remote server) to the FTL log file. These warnings can be useful to
   # identify intermittent network problems or general problem with upstream servers.
   # However, in some setups, these warnings may be expected (e.g. due to low-quality
-  # Internet connectivity) and cannot be fixed. Enabling this setting will hide all
-  # connection warnings.
+  # Internet connectivity) and cannot be fixed. Enabling this setting hides them in the
+  # FTL log file, the dnsmasq log is left untouched.
   #
   # Allowed values are:
   #     true or false
