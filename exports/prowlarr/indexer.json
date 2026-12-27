@@ -2774,6 +2774,11 @@
           "subCategories": []
         },
         {
+          "id": 125024,
+          "name": "Music Video",
+          "subCategories": []
+        },
+        {
           "id": 1000,
           "name": "Console",
           "subCategories": [
@@ -6530,7 +6535,12 @@
         },
         {
           "id": 100885,
-          "name": " |- Зарубежная Классика (HD, FHD, UHD, 3D)",
+          "name": " |- Зарубежная Классика (HD, FHD, 3D)",
+          "subCategories": []
+        },
+        {
+          "id": 101383,
+          "name": " |- Зарубежная Классика (UHD)",
           "subCategories": []
         },
         {
@@ -14037,12 +14047,12 @@
     "indexerUrls": [
       "https://darkfox.rocks/",
       "https://vidlox.rocks/",
-      "https://www.wikibox.mom/",
+      "https://wikibox.rocks/",
       "https://www.sharkibox.mom/",
       "https://www.worldivx.mom/",
       "https://www.workino.mom/",
-      "https://www.oxtorrent8.cc/",
-      "https://www.torrent911.mom/"
+      "https://oxtorrent.rocks/",
+      "https://torrent911.rocks/"
     ],
     "infoLink": "https://wiki.servarr.com/prowlarr/supported-indexers#world-torrent",
     "language": "fr-FR",
@@ -14108,6 +14118,8 @@
       "https://ww3-wikibox.officiel.cc/",
       "https://ww4-wikibox.officiel.cc/",
       "https://www.wikibox.ws/",
+      "https://wikibox.officiel.cc/",
+      "https://www.wikibox.mom/",
       "https://ww1.fit/sharkibox/",
       "https://sharkibox.store/",
       "https://www-sharkibox.officiel.cc/",
@@ -14168,6 +14180,8 @@
       "https://ww3-oxtorrent.officiel.cc/",
       "https://ww4-oxtorrent.officiel.cc/",
       "https://www.oxtorrent.ws/",
+      "https://oxtorrent.officiel.cc/",
+      "https://www.oxtorrent8.cc/",
       "https://ww1.fit/torrent911/",
       "https://torrent911.store/",
       "https://www-torrent911.officiel.cc/",
@@ -14182,7 +14196,9 @@
       "https://ww2-torrent911.officiel.cc/",
       "https://ww3-torrent911.officiel.cc/",
       "https://ww4-torrent911.officiel.cc/",
-      "https://www.torrent911.pw/"
+      "https://www.torrent911.pw/",
+      "https://torrent911.officiel.cc/",
+      "https://www.torrent911.mom/"
     ],
     "name": "World-torrent",
     "priority": 25,
