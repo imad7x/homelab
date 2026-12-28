@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": 1798361205169,
+  "lastUpdated": 1798467937542,
   "lastUpdatedBy": "moonfin-flutter",
   "syncEnabled": true,
   "global": {
@@ -810,7 +810,7 @@
     "sidebarStyle": "classic",
     "bottomNavbarTabs": [],
     "mediaBarTrailerCaptions": false,
-    "focusColor": "white",
+    "focusColor": "",
     "detailScreenStyle": "modern",
     "detailOriginalTitleMode": "off",
     "libraryOriginalTitleMode": "off",
@@ -818,14 +818,14 @@
     "bookLibraryStyle": "bookstore",
     "musicLibraryStyle": "immersive",
     "detailExpandedTabs": true,
-    "visualTheme": "glass",
+    "visualTheme": "moonfin",
     "customThemeId": "netflix",
     "oledMode": "off",
     "watchedIndicator": "always",
     "showPosterLabels": true,
     "cardFocusExpansion": true,
-    "showShuffleButton": true,
-    "showGenresButton": true,
+    "showShuffleButton": false,
+    "showGenresButton": false,
     "showFavoritesButton": false,
     "showSyncPlayButton": false,
     "showLibrariesInToolbar": true,
@@ -1132,222 +1132,222 @@
       {
         "type": "tmdb_popular_movies",
         "enabled": false,
-        "order": 46
+        "order": 45
       },
       {
         "type": "tmdb_top_rated_movies",
         "enabled": false,
-        "order": 47
+        "order": 46
       },
       {
         "type": "tmdb_now_playing_movies",
         "enabled": false,
-        "order": 48
+        "order": 47
       },
       {
         "type": "tmdb_upcoming_movies",
         "enabled": false,
-        "order": 49
+        "order": 48
       },
       {
         "type": "tmdb_popular_tv",
         "enabled": false,
-        "order": 50
+        "order": 49
       },
       {
         "type": "tmdb_top_rated_tv",
         "enabled": false,
-        "order": 51
+        "order": 50
       },
       {
         "type": "tmdb_airing_today_tv",
         "enabled": false,
-        "order": 52
+        "order": 51
       },
       {
         "type": "tmdb_on_the_air_tv",
         "enabled": false,
-        "order": 53
+        "order": 52
       },
       {
         "type": "tmdb_trending_movie_daily",
         "enabled": false,
-        "order": 54
+        "order": 53
       },
       {
         "type": "tmdb_trending_movie_weekly",
         "enabled": false,
-        "order": 55
+        "order": 54
       },
       {
         "type": "tmdb_trending_tv_daily",
         "enabled": false,
-        "order": 56
+        "order": 55
       },
       {
         "type": "tmdb_trending_tv_weekly",
         "enabled": false,
-        "order": 57
+        "order": 56
       },
       {
         "type": "tmdb_trending_all_weekly",
         "enabled": false,
-        "order": 58
+        "order": 57
       },
       {
         "type": "radarr_calendar",
         "enabled": false,
-        "order": 59
+        "order": 58
       },
       {
         "type": "sonarr_calendar",
         "enabled": false,
-        "order": 60
+        "order": 59
       },
       {
         "type": "sinceyouwatched2",
         "enabled": false,
-        "order": 61
+        "order": 60
       },
       {
         "type": "sinceyouwatched3",
         "enabled": false,
-        "order": 62
+        "order": 61
       },
       {
         "type": "sinceyouwatched4",
         "enabled": false,
-        "order": 63
+        "order": 62
       },
       {
         "type": "sinceyouwatched5",
         "enabled": false,
-        "order": 64
+        "order": 63
       },
       {
         "type": "rewatch",
         "enabled": false,
-        "order": 65
+        "order": 64
       },
       {
         "type": "onnow",
         "enabled": false,
-        "order": 66
+        "order": 65
       },
       {
         "type": "mdblist_watching_now",
         "enabled": false,
-        "order": 67
+        "order": 66
       },
       {
         "type": "mdblist_most_watched_week_movies",
         "enabled": false,
-        "order": 68
+        "order": 67
       },
       {
         "type": "mdblist_most_watched_week_shows",
         "enabled": false,
-        "order": 69
+        "order": 68
       },
       {
         "type": "mdblist_most_watched_year_movies",
         "enabled": false,
-        "order": 70
+        "order": 69
       },
       {
         "type": "mdblist_most_watched_year_shows",
         "enabled": false,
-        "order": 71
+        "order": 70
       },
       {
         "type": "mdblist_anticipated_movies",
         "enabled": false,
-        "order": 72
+        "order": 71
       },
       {
         "type": "mdblist_anticipated_shows",
         "enabled": false,
-        "order": 73
+        "order": 72
       },
       {
         "type": "mdblist_streaming_charts_movies",
         "enabled": false,
-        "order": 74
+        "order": 73
       },
       {
         "type": "mdblist_streaming_charts_shows",
         "enabled": false,
-        "order": 75
+        "order": 74
       },
       {
         "type": "justwatch_top_movies",
         "enabled": false,
-        "order": 76
+        "order": 75
       },
       {
         "type": "justwatch_top_shows",
         "enabled": false,
-        "order": 77
+        "order": 76
       },
       {
         "type": "tmdb_trending_all_daily",
         "enabled": false,
-        "order": 78
+        "order": 77
       },
       {
         "type": "tmdb_korean_dramas",
         "enabled": false,
-        "order": 79
+        "order": 78
       },
       {
         "type": "tmdb_anime",
         "enabled": false,
-        "order": 80
+        "order": 79
       },
       {
         "type": "tmdb_new_digital_movies",
         "enabled": false,
-        "order": 81
+        "order": 80
       },
       {
         "type": "tmdb_hidden_gems",
         "enabled": false,
-        "order": 82
+        "order": 81
       },
       {
         "type": "tmdb_netflix",
         "enabled": false,
-        "order": 83
+        "order": 82
       },
       {
         "type": "tmdb_prime_video",
         "enabled": false,
-        "order": 84
+        "order": 83
       },
       {
         "type": "tmdb_disney_plus",
         "enabled": false,
-        "order": 85
+        "order": 84
       },
       {
         "type": "tmdb_hbo_max",
         "enabled": false,
-        "order": 86
+        "order": 85
       },
       {
         "type": "tmdb_apple_tv",
         "enabled": false,
-        "order": 87
+        "order": 86
       },
       {
         "type": "tmdb_paramount_plus",
         "enabled": false,
-        "order": 88
+        "order": 87
       },
       {
         "type": "seasonal",
         "enabled": false,
-        "order": 89
+        "order": 88
       }
     ],
     "displayFavoritesRows": false,
@@ -1538,7 +1538,7 @@
     "sonarrCalendarShowEpisodeInfo": true,
     "sonarrCalendarShowDate": true,
     "sonarrCalendarHideDownloaded": true,
-    "showCalendarButton": true,
+    "showCalendarButton": false,
     "calendarStyle": "agenda",
     "calendarWeekStart": "locale",
     "calendarScope": "everything",
