@@ -29,7 +29,7 @@ services:
         ipv4_address: 172.39.0.2
 
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:2.6.5.5623-ls162  # pinned (fleet audit 2026-12-11): run  pre-update prowlarr  before changing this tag
+    image: lscr.io/linuxserver/prowlarr:3.2.1.5871-ls175  # pinned (fleet audit 2026-12-11): run  pre-update prowlarr  before changing this tag
     container_name: prowlarr
     cpus: 0.5  # t142 cap (LAB.md house rule)
     mem_limit: 512m
@@ -75,7 +75,7 @@ services:
         ipv4_address: 172.39.0.3
 
   radarr:
-    image: lscr.io/linuxserver/radarr:6.4.4.10685-ls318  # pinned (fleet audit 2026-12-11): run  pre-update radarr  before changing this tag
+    image: lscr.io/linuxserver/radarr:7.1.2.11103-ls333  # pinned (fleet audit 2026-12-11): run  pre-update radarr  before changing this tag
     container_name: radarr
     cpus: 1.0  # t142 cap (LAB.md house rule)
     mem_limit: 768m
@@ -99,7 +99,7 @@ services:
         ipv4_address: 172.39.0.4
 
   bazarr:
-    image: lscr.io/linuxserver/bazarr:v1.6.2-ls369  # pinned (fleet audit 2026-12-11): run  pre-update bazarr  before changing this tag
+    image: lscr.io/linuxserver/bazarr:v1.6.3-ls379  # pinned (fleet audit 2026-12-11): run  pre-update bazarr  before changing this tag
     container_name: bazarr
     cpus: 0.5  # t142 cap (LAB.md house rule)
     mem_limit: 512m

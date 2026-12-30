@@ -5,6 +5,8 @@ addic7ed:
   user_agent: ''
   username: ''
   vip: false
+altyazidb:
+  api_key: ''
 analytics:
   enabled: false
 anidb:
@@ -19,7 +21,13 @@ anticaptcha:
 assrt:
   token: ''
 auth:
+  allow_iframe_embedding: false
   apikey: [[secret:BAZARR_APIKEY]]
+  oidc_allowed_subjects: []
+  oidc_client_id: ''
+  oidc_client_secret_file: ''
+  oidc_issuer: ''
+  oidc_redirect_uri: ''
   password: ''
   type: null
   username: ''
@@ -48,12 +56,15 @@ embeddedsubtitles:
   fallback_lang: en
   hi_fallback: false
   included_codecs: []
+  prefer_embedded: false
   timeout: 600
   unknown_as_fallback: false
+  use_mediainfo: false
 general:
   adaptive_searching: true
   adaptive_searching_delay: 3w
   adaptive_searching_delta: 1w
+  allowed_hosts: []
   anti_captcha_provider: death-by-captcha
   auto_update: true
   base_url: ''
@@ -116,12 +127,14 @@ general:
   subfolder_custom: ''
   subzero_mods: ''
   theme: dark
+  trusted_proxy: []
   upgrade_frequency: 24
   upgrade_manual: true
   upgrade_subs: true
   use_embedded_subs: false
   use_external_webhook: false
   use_jellyfin: false
+  use_m49_language_tag: false
   use_plex: false
   use_postprocessing: false
   use_postprocessing_threshold: false
@@ -130,6 +143,7 @@ general:
   use_scenename: true
   use_sonarr: true
   use_whisper_fallback: false
+  use_whisper_fallback_on_import: false
   use_whisper_fallback_series: false
   utf8_encode: true
   wanted_search_frequency: 6
@@ -232,6 +246,9 @@ postgresql:
   port: 5432
   url: ''
   username: ''
+prijevodionline:
+  allow_paid_translations: false
+  api_key: ''
 proxy:
   exclude:
   - localhost
@@ -286,6 +303,8 @@ subf2m:
   user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
     like Gecko) Chrome/127.0.0.0 Safari/537.36 Bazarr-IMD01
   verify_ssl: true
+subhd:
+  base_url: https://subhd.tv
 subsarr:
   base_url: ''
 subsdump:
@@ -300,9 +319,13 @@ subsync:
   checker:
     blacklisted_languages: []
     blacklisted_providers: []
+  concurrent_syncs: 1
   debug: false
+  engine: ffsubsync
   force_audio: false
   gss: true
+  lapse_path: ''
+  lapse_url: ''
   max_offset_seconds: 60
   no_fix_framerate: true
   quality_max_framerate_deviation: 0.1
@@ -331,8 +354,16 @@ translator:
   gemini_batch_size: 300
   gemini_keys: []
   gemini_model: gemini-2.0-flash
+  lingarr_timeout: 1920
   lingarr_token: ''
   lingarr_url: http://lingarr:9876
+  openai_api_key: ''
+  openai_base_url: ''
+  openai_batch_size: 12
+  openai_model: ''
+  openai_timeout: 180
+  translate_fallback_enabled: false
+  translate_fallback_source_language: en
   translator_info: false
   translator_type: google_translate
 turkcealtyaziorg:

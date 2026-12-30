@@ -112,7 +112,7 @@ services:
       - /:/rootfs:ro
 
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.49.1  # Do not use 'latest'
+    image: gcr.io/cadvisor/cadvisor:v0.55.1  # Do not use 'latest'
     healthcheck:   # the image's own test, slower
       # 10-minute checks (owner 2026-12-11): every check makes Docker save state to the SSD; 5 s checks only while starting
       interval: 10m
@@ -151,7 +151,7 @@ services:
 
   # S.M.A.R.T. web UI + historical trends (own InfluxDB, bundled in the omnibus image).
   scrutiny:
-    image: ghcr.io/analogj/scrutiny:v0.9.4-omnibus
+    image: ghcr.io/analogj/scrutiny:v0.11.0-omnibus
     container_name: scrutiny
     cpus: 0.5  # t142 cap (LAB.md house rule)
     mem_limit: 512m
