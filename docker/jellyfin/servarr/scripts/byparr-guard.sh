@@ -11,7 +11,7 @@ up=$(( $(date +%s) - $(date -d "$(docker inspect -f '{{.State.StartedAt}}' $C)" 
 why=""
 if ! docker exec $C curl -sf -m 10 -o /dev/null http://127.0.0.1:8191/health; then
   why="not answering"
-elif [ "$(docker logs --since $IDLE $C 2>&1 | grep -c '/v1')" -eq 0 ]; then
+elif [ "$(docker logs --since $IDLE $C 2>&1 | grep -cE '/v1| From: ')" -eq 0 ]; then
   n=$(docker top $C -eo pid,comm 2>/dev/null | grep -ciE 'firefox|camoufox|Web Content|Isolated')
   mb=$(docker exec $C cat /sys/fs/cgroup/memory.stat | awk '$1=="anon"||$1=="shmem"{s+=$2} END{print int(s/1048576)}')
   t=$(docker exec $C df --output=pcent /tmp | tail -1 | tr -dc 0-9)

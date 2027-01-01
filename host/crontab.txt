@@ -29,8 +29,10 @@
 25 3 * * * XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail apps-backup -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/lab-ai/backup/apps-backup.py >> /mnt/disk2/backups/apps/backup.log 2>&1
 */15 * * * * /usr/bin/python3 /docker/monitoring/lab-textfile-metrics.py  # t269 backup+service metrics
 7,37 * * * * /docker/lab-ai/cronfail resume-pass -- /docker/resume/relay/refresh-pass.sh >> $HOME/.local/state/resume-pass.log 2>&1
-# FlareSolverr keeps browser leftovers in its in-memory /tmp (card t334, 2026-12-11): weekly restart clears them.
-23 5 * * 0 /docker/lab-ai/cronfail flaresolverr-restart -- docker restart flaresolverr >/dev/null 2>&1
+# Byparr (Cloudflare checks for Prowlarr, owner 2027-01-02) leaked memory before: restart it when browsers stay open while idle.
+*/5 * * * * /docker/lab-ai/cronfail byparr-guard -- /docker/jellyfin/servarr/scripts/byparr-guard.sh >> /docker/jellyfin/logs/byparr-guard.log 2>&1
+# Always English audio unless the title has none (owner 2027-01-02): replaces a mislabelled dub after import.
+7-59/15 * * * * /docker/lab-ai/cronfail audio-check -- /usr/bin/python3 -I /docker/jellyfin/servarr/scripts/audio-check.py >> /docker/jellyfin/logs/audio-check.log 2>&1
 # t346 (owner 12-11): Jellyfin box watchdog (rejoin jellyfin-fw's network after a restart; hourly box proof) + new-device sign-in mails
 */5 * * * * /docker/lab-ai/cronfail jellyfin-box -- /docker/jellyfin/fw/watch.sh >> /docker/jellyfin/logs/jellyfin-box.log 2>&1
 */5 * * * * /docker/lab-ai/cronfail jellyfin-alerts -- /usr/bin/python3 -I /docker/jellyfin/alerts/new-devices.py >> /docker/jellyfin/logs/signin-alerts.log 2>&1

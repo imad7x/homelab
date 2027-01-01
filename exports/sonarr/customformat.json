@@ -113,7 +113,7 @@
             "order": 0,
             "privacy": "normal",
             "type": "textbox",
-            "value": "\\[(19|20)\\d\\d(-\\d{4})?,|\\b(Dub|MVO|DVO|AVO)\\b"
+            "value": "(19|20)\\d\\d(-\\d{4})?,[^\\[\\]]*\\]|\\b(Dub|MVO|DVO|AVO)\\b"
           }
         ],
         "implementation": "ReleaseTitleSpecification",
