@@ -52,3 +52,5 @@
 15 5 */3 * * XDG_RUNTIME_DIR=/run/user/1000 /docker/lab-ai/cronfail offsite-backup -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/lab-ai/backup/offsite-backup.py >> /mnt/disk2/backups/offsite/backup.log 2>&1  # t783 encrypted copy to oci-arm
 # t1005: GTA 6 saves from the gaming PC (only while it is on in CachyOS) to /mnt/disk2/backups/gamesaves, a new copy when a save changed
 */15 * * * * XDG_RUNTIME_DIR=/run/user/1000 /usr/bin/flock -n /run/user/1000/gamesaves.lock /docker/lab-ai/cronfail gamesaves-backup -- systemd-run --user --quiet --collect --wait --pipe -p CPUQuota=50\% -p MemoryMax=256M nice -n 19 ionice -c3 /docker/lab-ai/backup/gamesaves-backup.py >> /mnt/disk2/backups/gamesaves/backup.log 2>&1
+3-59/5 * * * * /docker/lab-ai/cronfail [[private:SERVICE_3]] -- /docker/lab-ai/[[private:SERVICE_5]]/[[private:SERVICE_3]] check >> /docker/lab-ai/state/[[private:SERVICE_3]]/guard.log 2>&1  # t887
+* * * * * /docker/lab-ai/cronfail [[private:SERVICE_4]] -- /docker/lab-ai/[[private:SERVICE_5]]/plants watch >> /docker/lab-ai/state/[[private:SERVICE_3]]/plants.log 2>&1  # t887

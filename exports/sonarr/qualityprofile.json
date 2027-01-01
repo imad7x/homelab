@@ -4,6 +4,21 @@
     "cutoffFormatScore": 0,
     "formatItems": [
       {
+        "format": 153,
+        "name": "English audio",
+        "score": 10
+      },
+      {
+        "format": 152,
+        "name": "Not original language",
+        "score": -10000
+      },
+      {
+        "format": 151,
+        "name": "Russian, no original audio",
+        "score": -10000
+      },
+      {
         "format": 2,
         "name": "Rar blocker",
         "score": -10000
@@ -253,6 +268,21 @@
     "cutoff": 1,
     "cutoffFormatScore": 0,
     "formatItems": [
+      {
+        "format": 153,
+        "name": "English audio",
+        "score": 10
+      },
+      {
+        "format": 152,
+        "name": "Not original language",
+        "score": -10000
+      },
+      {
+        "format": 151,
+        "name": "Russian, no original audio",
+        "score": -10000
+      },
       {
         "format": 3,
         "name": "TV Extras",
@@ -525,6 +555,21 @@
     "cutoffFormatScore": 0,
     "formatItems": [
       {
+        "format": 153,
+        "name": "English audio",
+        "score": 10
+      },
+      {
+        "format": 152,
+        "name": "Not original language",
+        "score": -10000
+      },
+      {
+        "format": 151,
+        "name": "Russian, no original audio",
+        "score": -10000
+      },
+      {
         "format": 2,
         "name": "Rar blocker",
         "score": -10000
@@ -775,6 +820,21 @@
     "cutoffFormatScore": 0,
     "formatItems": [
       {
+        "format": 153,
+        "name": "English audio",
+        "score": 10
+      },
+      {
+        "format": 152,
+        "name": "Not original language",
+        "score": -10000
+      },
+      {
+        "format": 151,
+        "name": "Russian, no original audio",
+        "score": -10000
+      },
+      {
         "format": 2,
         "name": "Rar blocker",
         "score": -10000
@@ -1024,6 +1084,21 @@
     "cutoff": 1000,
     "cutoffFormatScore": 0,
     "formatItems": [
+      {
+        "format": 153,
+        "name": "English audio",
+        "score": 10
+      },
+      {
+        "format": 152,
+        "name": "Not original language",
+        "score": -10000
+      },
+      {
+        "format": 151,
+        "name": "Russian, no original audio",
+        "score": -10000
+      },
       {
         "format": 2,
         "name": "Rar blocker",

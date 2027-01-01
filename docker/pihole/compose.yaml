@@ -70,13 +70,17 @@ services:
     cpus: 1.0
     pids_limit: 128
 
-  flaresolverr:
-    image: ghcr.io/flaresolverr/flaresolverr:latest
-    container_name: flaresolverr
+  # Byparr gets Prowlarr past Cloudflare checks; took FlareSolverr's place and address 2027-01-02 (FlareSolverr 3.5.2 could
+  # no longer pass them). Build of main after v3.1.1: it has the fixes for browsers left running (Byparr #474, #479).
+  # No published port: only Prowlarr uses it, at http://172.39.0.20:8191.
+  byparr:
+    image: ghcr.io/thephaseless/byparr:main@sha256:50588af1158db8707bcc668110a9543791caba4e93d5c125e403517d7804090a
+    container_name: byparr
     environment:
-      - LOG_LEVEL=info
-    # No published port (card t84, 2026-12-10): it was open to the whole LAN on :8191. Its only client, Prowlarr,
-    # reaches it on servarrnetwork at http://172.39.0.20:8191. Undo: compose.yaml.before-t84.
+      - MAX_CONCURRENT_BROWSERS=1
+      - BROWSER_LOCALE=en-US
+      - BROWSER_TIMEZONE=Asia/Kolkata
+      - BROWSER_TELEMETRY=false
     dns:
       - 172.20.0.2
     networks:
@@ -84,16 +88,18 @@ services:
         ipv4_address: 172.20.0.20
       servarrnetwork:
         ipv4_address: 172.39.0.20
-    # Browser scratch in memory (card t334, 2026-12-11): Chromium keeps its shared memory and throwaway profile in
-    # /tmp and rewrote about 95 MB per request onto the SSD. Peak 60 MB at once; leftover folders grow about
-    # 29 MB a day and are cleared by the weekly restart in the owner's crontab. Undo: compose.yaml.before-t334-flaresolverr.
+    # Browser scratch in memory, not on the SSD; both count inside mem_limit.
+    shm_size: 512m
     tmpfs:
-      - /tmp:size=512m,mode=1777
-    # Headless Chromium per request; caps stop a runaway (house rule). 1g was always full (browser 650 MB +
-    # program pages 310 MB) and swapped; 1536m leaves room for the in-memory scratch too.
+      - /tmp:exec,mode=1777,size=512m
+    # It leaked before (owner): hard cap with no swap, plus servarr/scripts/byparr-guard.sh (cron */5) restarts it when
+    # browsers stay open while idle.
     mem_limit: 1536m
+    memswap_limit: 1536m
     cpus: 1.0
-    pids_limit: 256
+    pids_limit: 512
+    security_opt:
+      - no-new-privileges:true
     restart: unless-stopped
 
 networks:

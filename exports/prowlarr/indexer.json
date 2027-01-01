@@ -1500,7 +1500,7 @@
   },
   {
     "added": "2026-10-24T08:59:19Z",
-    "appProfileId": 1,
+    "appProfileId": 2,
     "capabilities": {
       "bookSearchParams": [
         "q"
@@ -4899,7 +4899,10 @@
     "supportsRedirect": false,
     "supportsRss": true,
     "supportsSearch": true,
-    "tags": []
+    "tags": [
+      5,
+      6
+    ]
   },
   {
     "added": "2026-11-24T20:22:01Z",
@@ -6068,7 +6071,7 @@
           }
         ],
         "type": "select",
-        "value": 0
+        "value": 1
       },
       {
         "advanced": false,
@@ -6113,12 +6116,13 @@
     "supportsRss": true,
     "supportsSearch": true,
     "tags": [
-      5
+      5,
+      6
     ]
   },
   {
     "added": "2026-11-24T20:19:09Z",
-    "appProfileId": 1,
+    "appProfileId": 2,
     "capabilities": {
       "bookSearchParams": [
         "q"
@@ -10174,7 +10178,8 @@
         "order": 1,
         "privacy": "normal",
         "selectOptionsProviderAction": "getUrls",
-        "type": "select"
+        "type": "select",
+        "value": "https://nyaa.iss.ink/"
       },
       {
         "advanced": true,

@@ -4,6 +4,16 @@
     "cutoffFormatScore": 0,
     "formatItems": [
       {
+        "format": 165,
+        "name": "English audio",
+        "score": 10
+      },
+      {
+        "format": 163,
+        "name": "Russian, no original audio",
+        "score": -10000
+      },
+      {
         "format": 162,
         "name": "Over 2.5GB",
         "score": -10000
@@ -392,6 +402,16 @@
     "cutoff": 20,
     "cutoffFormatScore": 0,
     "formatItems": [
+      {
+        "format": 165,
+        "name": "English audio",
+        "score": 10
+      },
+      {
+        "format": 163,
+        "name": "Russian, no original audio",
+        "score": -10000
+      },
       {
         "format": 162,
         "name": "Over 2.5GB",
@@ -803,6 +823,16 @@
     "cutoffFormatScore": 0,
     "formatItems": [
       {
+        "format": 165,
+        "name": "English audio",
+        "score": 10
+      },
+      {
+        "format": 163,
+        "name": "Russian, no original audio",
+        "score": -10000
+      },
+      {
         "format": 162,
         "name": "Over 2.5GB",
         "score": 0
@@ -1191,6 +1221,16 @@
     "cutoff": 1000,
     "cutoffFormatScore": 0,
     "formatItems": [
+      {
+        "format": 165,
+        "name": "English audio",
+        "score": 10
+      },
+      {
+        "format": 163,
+        "name": "Russian, no original audio",
+        "score": -10000
+      },
       {
         "format": 162,
         "name": "Over 2.5GB",
@@ -1581,6 +1621,16 @@
     "cutoffFormatScore": 0,
     "formatItems": [
       {
+        "format": 165,
+        "name": "English audio",
+        "score": 10
+      },
+      {
+        "format": 163,
+        "name": "Russian, no original audio",
+        "score": -10000
+      },
+      {
         "format": 162,
         "name": "Over 2.5GB",
         "score": 0
@@ -1969,6 +2019,16 @@
     "cutoff": 1000,
     "cutoffFormatScore": 0,
     "formatItems": [
+      {
+        "format": 165,
+        "name": "English audio",
+        "score": 10
+      },
+      {
+        "format": 163,
+        "name": "Russian, no original audio",
+        "score": -10000
+      },
       {
         "format": 162,
         "name": "Over 2.5GB",

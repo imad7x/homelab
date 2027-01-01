@@ -8,7 +8,7 @@
   "applicationTitle": "Jellyseerr",
   "applicationUrl": "",
   "cacheImages": false,
-  "defaultPermissions": 32,
+  "defaultPermissions": 160,
   "defaultQuotas": {
    "movie": {},
    "tv": {}
